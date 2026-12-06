@@ -1,0 +1,19 @@
+name: Capture Windows 1.4.4 release settings
+'on':
+  push:
+    branches: [codex/windows144-pad-capture-20261206]
+    paths: [.github/workflows/windows-144-pad-capture.yml]
+permissions:
+  contents: read
+jobs:
+  screenshot:
+    if: github.repository == 'levindong2026/klakk-downloads' && github.event.created && github.run_attempt == '1'
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Capture isolated release settings
+        shell: pwsh
+        run: '& (Join-Path $env:GITHUB_WORKSPACE ".github/qa/windows-144-pad-capture/capture.ps1")'
