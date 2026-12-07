@@ -1,0 +1,28 @@
+name: Scoop Lemon isolated Klakk install lifecycle
+on:
+  push:
+    branches: ['codex/scoop-lemon-native-20261207']
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    if: github.repository == 'levindong2026/klakk-downloads'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            architecture: X64
+          - runner: windows-11-arm
+            architecture: Arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the exact extraction candidate without running Klakk
+        shell: pwsh
+        env:
+          EXPECTED_ARCHITECTURE: ${{ matrix.architecture }}
+        run: ./packaging/scoop-lemon-qa/Test-ExtractionLifecycle.ps1

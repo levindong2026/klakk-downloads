@@ -1,0 +1,134 @@
+{
+    "version": "1.4.4",
+    "description": "Keyboard sound playback while typing in other Windows apps.",
+    "homepage": "https://tryklakk.com/en/windows/",
+    "license": {
+        "identifier": "Shareware",
+        "url": "https://tryklakk.com/en/terms/"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe",
+            "hash": "65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406",
+            "pre_install": [
+                "if ($global) { throw 'Klakk supports per-user Scoop installation only. Omit --global.' }",
+                "$keys = @('HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{398236E7-8E2E-4998-934F-5E54AFA110E1}_is1', 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{398236E7-8E2E-4998-934F-5E54AFA110E1}_is1', 'HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{398236E7-8E2E-4998-934F-5E54AFA110E1}_is1')",
+                "if (@($keys | Where-Object { Test-Path -LiteralPath $_ -ErrorAction Stop }).Count) { throw 'Another Klakk installation is registered. Uninstall it through its existing installation method before installing with Scoop.' }",
+                "$protocol = 'HKCU:\\Software\\Classes\\klakk-windows'",
+                "if (Test-Path -LiteralPath $protocol -ErrorAction Stop) {",
+                "    $existing = (Get-Item -LiteralPath \"$protocol\\shell\\open\\command\" -ErrorAction Stop).GetValue('', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)",
+                "    $owner = (Get-Item -LiteralPath $protocol -ErrorAction Stop).GetValue('KlakkScoopOwner')",
+                "    $current = Join-Path (Split-Path $dir) 'current'",
+                "    $ownedCommands = @($dir, $current) | ForEach-Object { '\"{0}\" \"%1\"' -f (Join-Path $_ 'Klakk.Windows.exe') }",
+                "    if ($owner -ne 'scoop-lemon' -or $existing -notin $ownedCommands) {",
+                "        throw 'Another Klakk installation owns the purchase-return protocol. Use its existing installation method.'",
+                "    }",
+                "}",
+                "Get-ChildItem \"$dir\" '*,2.*' -Recurse | ForEach-Object { Rename-Item -LiteralPath $_.FullName ($_.Name -Replace ',2') }",
+                "Get-ChildItem \"$dir\" '*,1.*' -Recurse | ForEach-Object { Remove-Item -LiteralPath $_.FullName }"
+            ]
+        },
+        "arm64": {
+            "url": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe",
+            "hash": "65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406",
+            "pre_install": [
+                "if ($global) { throw 'Klakk supports per-user Scoop installation only. Omit --global.' }",
+                "$keys = @('HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{398236E7-8E2E-4998-934F-5E54AFA110E1}_is1', 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{398236E7-8E2E-4998-934F-5E54AFA110E1}_is1', 'HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{398236E7-8E2E-4998-934F-5E54AFA110E1}_is1')",
+                "if (@($keys | Where-Object { Test-Path -LiteralPath $_ -ErrorAction Stop }).Count) { throw 'Another Klakk installation is registered. Uninstall it through its existing installation method before installing with Scoop.' }",
+                "$protocol = 'HKCU:\\Software\\Classes\\klakk-windows'",
+                "if (Test-Path -LiteralPath $protocol -ErrorAction Stop) {",
+                "    $existing = (Get-Item -LiteralPath \"$protocol\\shell\\open\\command\" -ErrorAction Stop).GetValue('', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)",
+                "    $owner = (Get-Item -LiteralPath $protocol -ErrorAction Stop).GetValue('KlakkScoopOwner')",
+                "    $current = Join-Path (Split-Path $dir) 'current'",
+                "    $ownedCommands = @($dir, $current) | ForEach-Object { '\"{0}\" \"%1\"' -f (Join-Path $_ 'Klakk.Windows.exe') }",
+                "    if ($owner -ne 'scoop-lemon' -or $existing -notin $ownedCommands) {",
+                "        throw 'Another Klakk installation owns the purchase-return protocol. Use its existing installation method.'",
+                "    }",
+                "}",
+                "Get-ChildItem \"$dir\" '*,1.*' -Recurse | ForEach-Object { Rename-Item -LiteralPath $_.FullName ($_.Name -Replace ',1') }",
+                "Get-ChildItem \"$dir\" '*,2.*' -Recurse | ForEach-Object { Remove-Item -LiteralPath $_.FullName }"
+            ]
+        }
+    },
+    "innosetup": true,
+    "shortcuts": [
+        [
+            "Klakk.Windows.exe",
+            "Klakk"
+        ]
+    ],
+    "post_uninstall": [
+        "if ($cmd -in @('uninstall', 'update')) {",
+        "    $executables = @($dir, $refdir) | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'Klakk.Windows.exe' }",
+        "    $commands = $executables | ForEach-Object { '\"{0}\" \"%1\"' -f $_ }",
+        "    $protocol = 'HKCU:\\Software\\Classes\\klakk-windows'",
+        "    $key = Get-Item -LiteralPath $protocol -ErrorAction SilentlyContinue",
+        "    $commandKey = Get-Item -LiteralPath \"$protocol\\shell\\open\\command\" -ErrorAction SilentlyContinue",
+        "    if ($key -and $commandKey -and $key.GetValue('KlakkScoopOwner') -eq 'scoop-lemon' -and $commandKey.GetValue('', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) -in $commands) {",
+        "        Remove-Item -LiteralPath $protocol -Recurse -ErrorAction Stop",
+        "    }",
+        "    if ($cmd -eq 'uninstall') {",
+        "        $runPath = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "        $run = Get-Item -LiteralPath $runPath -ErrorAction SilentlyContinue",
+        "        $startupCommands = $executables | ForEach-Object { '\"{0}\" --background' -f $_ }",
+        "        if ($run -and $run.GetValue('Klakk', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) -in $startupCommands) {",
+        "            Remove-ItemProperty -LiteralPath $runPath -Name 'Klakk' -ErrorAction Stop",
+        "        }",
+        "    }",
+        "}"
+    ],
+    "notes": "The trial starts at first launch and lasts three days.",
+    "checkver": {
+        "github": "https://github.com/levindong2026/klakk-downloads"
+    },
+    "autoupdate": {
+        "url": "https://downloads.tryklakk.com/Klakk-$version-Windows-Setup.exe",
+        "hash": {
+            "url": "https://api.github.com/repos/levindong2026/klakk-downloads/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == '$basename')].digest"
+        }
+    },
+    "post_install": [
+        "$protocol = 'HKCU:\\Software\\Classes\\klakk-windows'",
+        "$commandKey = \"$protocol\\shell\\open\\command\"",
+        "$command = '\"{0}\" \"%1\"' -f (Join-Path $dir 'Klakk.Windows.exe')",
+        "if (Test-Path -LiteralPath $protocol -ErrorAction Stop) {",
+        "    $existing = (Get-Item -LiteralPath $commandKey -ErrorAction Stop).GetValue('', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)",
+        "    $owner = (Get-Item -LiteralPath $protocol -ErrorAction Stop).GetValue('KlakkScoopOwner')",
+        "    if ($owner -ne 'scoop-lemon' -or $existing -ne $command) {",
+        "        throw 'Klakk purchase-return protocol changed during installation. The existing registration was preserved.'",
+        "    }",
+        "} else {",
+        "    New-Item -Path $protocol -ErrorAction Stop | Out-Null",
+        "    $key = Get-Item -LiteralPath $protocol -ErrorAction Stop",
+        "    try {",
+        "        $key.SetValue('KlakkScoopOwner', 'scoop-lemon')",
+        "        foreach ($keyPath in @(\"$protocol\\shell\", \"$protocol\\shell\\open\", $commandKey)) {",
+        "            New-Item -Path $keyPath -ErrorAction Stop | Out-Null",
+        "        }",
+        "        (Get-Item -LiteralPath $commandKey -ErrorAction Stop).SetValue('', $command)",
+        "        $key.SetValue('', 'URL:Klakk Purchase Return')",
+        "        $key.SetValue('URL Protocol', '')",
+        "    } catch {",
+        "        $partialCommand = Get-Item -LiteralPath $commandKey -ErrorAction SilentlyContinue",
+        "        $observed = if ($partialCommand) { $partialCommand.GetValue('', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) }",
+        "        $owner = $key.GetValue('KlakkScoopOwner')",
+        "        if ($owner -eq 'scoop-lemon' -and (!$observed -or $observed -eq $command)) {",
+        "            Remove-Item -LiteralPath $protocol -Recurse -ErrorAction Stop",
+        "        } elseif (!$owner -and $key.ValueCount -eq 0 -and $key.SubKeyCount -eq 0) {",
+        "            Remove-Item -LiteralPath $protocol -ErrorAction Stop",
+        "        }",
+        "        throw",
+        "    }",
+        "}",
+        "if ($cmd -eq 'update' -and $old_version -match '^\\d+\\.\\d+\\.\\d+$') {",
+        "    $oldDirectory = Join-Path (Split-Path $dir) $old_version",
+        "    $oldStartup = '\"{0}\" --background' -f (Join-Path $oldDirectory 'Klakk.Windows.exe')",
+        "    $newStartup = '\"{0}\" --background' -f (Join-Path $dir 'Klakk.Windows.exe')",
+        "    $run = Get-Item -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -ErrorAction SilentlyContinue",
+        "    if ($run -and $oldStartup -ne $newStartup -and $run.GetValue('Klakk', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) -eq $oldStartup) {",
+        "        $run.SetValue('Klakk', $newStartup)",
+        "    }",
+        "}"
+    ]
+}
