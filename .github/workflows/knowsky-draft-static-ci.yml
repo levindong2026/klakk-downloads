@@ -1,0 +1,68 @@
+name: Verify KnowSky404 Klakk draft on Windows
+on:
+  push:
+    branches:
+      - codex/qa-knowsky-bucket-11fa816
+permissions:
+  contents: read
+jobs:
+  scoop-tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          repository: levindong2026/scoop-bucket-knowsky
+          ref: 11fa81671645fa3dd07bf82ceb9a53723217d90c
+          persist-credentials: false
+          path: bucket_repo
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ScoopInstaller/Scoop
+          ref: fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5
+          persist-credentials: false
+          path: scoop_core
+      - name: Save compatible test dependencies from PowerShell Gallery
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $moduleRoot = Join-Path $env:RUNNER_TEMP 'bucket-test-modules'
+          New-Item -ItemType Directory -Path $moduleRoot -Force | Out-Null
+          Save-Module BuildHelpers -MinimumVersion 2.0.1 -Path $moduleRoot -Force
+          Save-Module Pester -MinimumVersion 5.2.0 -Path $moduleRoot -Force
+          "BUCKET_TEST_MODULES=$moduleRoot" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Run Scoop manifest tests and static safety assertions
+        run: |
+          $env:PSModulePath = "$env:BUCKET_TEST_MODULES;$env:PSModulePath"
+          $env:SCOOP_HOME = "$(Convert-Path '.\scoop_core')"
+          .\bucket_repo\bin\test.ps1
+  checksum:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: levindong2026/scoop-bucket-knowsky
+          ref: 11fa81671645fa3dd07bf82ceb9a53723217d90c
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ScoopInstaller/Scoop
+          ref: fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5
+          persist-credentials: false
+          path: scoop_core
+      - name: Verify official release URL and SHA256 without installing fonts
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $env:SCOOP_HOME = "$(Convert-Path '.\scoop_core')"
+          ./scripts/check-hashes.ps1
