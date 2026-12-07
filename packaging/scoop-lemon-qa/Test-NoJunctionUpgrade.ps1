@@ -75,12 +75,12 @@ $digest = '65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406'
 $exeMachine = if ($arm) { 0xaa64 } else { 0x8664 }
 
 function Assert-RegisteredVersion {
-    param([string] $Version, [string] $Directory, [string] $Exe, [string] $Protocol)
+    param([string] $Version, [string] $Directory, [string] $Exe, [string] $ExpectedProtocolCommand)
     $manifestPath = Join-Path $Directory 'scoop-manifest.json'
     if ((Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json).version -ne $Version) {
         throw 'Scoop did not register the intended manifest version.'
     }
-    if ((Test-Path -LiteralPath $currentPath) -or (Get-Item -LiteralPath $commandKey).GetValue('') -ne $Protocol -or
+    if ((Test-Path -LiteralPath $currentPath) -or (Get-Item -LiteralPath $commandKey).GetValue('') -ne $ExpectedProtocolCommand -or
         (Get-Item -LiteralPath $protocol).GetValue('URL Protocol') -ne '') {
         throw 'The URI does not match the exact version directory or Scoop created a junction.'
     }
@@ -96,7 +96,7 @@ function Assert-RegisteredVersion {
 try {
     Invoke-Scoop -Arguments @('config','no_junction','true')
     Invoke-Scoop -Arguments @('install',$tempManifest,'--arch',$archOption)
-    Assert-RegisteredVersion -Version $firstVersion -Directory $oldDirectory -Exe $oldExe -Protocol $oldProtocol
+    Assert-RegisteredVersion -Version $firstVersion -Directory $oldDirectory -Exe $oldExe -ExpectedProtocolCommand $oldProtocol
     New-Item -Path $runKey -ErrorAction SilentlyContinue | Out-Null
     New-ItemProperty -LiteralPath $runKey -Name 'Klakk' -Value $oldRun -PropertyType String -ErrorAction Stop | Out-Null
     Write-Host "PASS $architecture real initial install created a version-specific URI and left no current junction."
@@ -105,7 +105,7 @@ try {
     $scenario.version = $syntheticVersion
     $scenario | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $tempManifest -Encoding utf8
     Invoke-Scoop -Arguments @('update','klakk','--independent')
-    Assert-RegisteredVersion -Version $syntheticVersion -Directory $newDirectory -Exe $newExe -Protocol $newProtocol
+    Assert-RegisteredVersion -Version $syntheticVersion -Directory $newDirectory -Exe $newExe -ExpectedProtocolCommand $newProtocol
     if ((Get-Item -LiteralPath $runKey).GetValue('Klakk') -ne $newRun -or
         (Get-FileHash -LiteralPath $oldExe).Hash -ine (Get-FileHash -LiteralPath $newExe).Hash) {
         throw 'Startup did not move to the exact new target or the app payload changed.'
@@ -120,7 +120,7 @@ try {
     if ((Test-Path -LiteralPath $oldExe) -or (Get-Item -LiteralPath $runKey).GetValue('Klakk') -ne $newRun) {
         throw 'Cleanup removed the new startup entry or left the old target installed.'
     }
-    Assert-RegisteredVersion -Version $syntheticVersion -Directory $newDirectory -Exe $newExe -Protocol $newProtocol
+    Assert-RegisteredVersion -Version $syntheticVersion -Directory $newDirectory -Exe $newExe -ExpectedProtocolCommand $newProtocol
     Write-Host 'PASS actual Scoop cleanup removed the old version and preserved the new URI and startup.'
 
     Invoke-Scoop -Arguments @('uninstall','klakk')
