@@ -8,7 +8,7 @@ if ($env:GITHUB_REPOSITORY -ne 'levindong2026/klakk-downloads' -or
 $architecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 if ($architecture -ne $env:EXPECTED_ARCHITECTURE) { throw "Wrong native runner: $architecture" }
 $fixture = Join-Path $PSScriptRoot 'klakk.json'
-$fixtureHash = '45c8f4c3784d6c08788d19737e584c9bce382bcc1518fed3c32619705eafb405'
+$fixtureHash = '26750c9ce55fe50b8b6c9519bdc4e04303f3abd160b3ac2bf839eafa89042b3b'
 if ((Get-FileHash $fixture -Algorithm SHA256).Hash -ine $fixtureHash) { throw 'Manifest input differs from the reviewed fixture.' }
 
 $protocol = 'HKCU:\Software\Classes\klakk-windows'
@@ -107,9 +107,9 @@ try {
     }
     Write-Host "PASS $architecture exact installer bytes, native PE, 14 packs and real purchase-return registration."
 
-    (Get-Item -LiteralPath $commandKey).SetValue('', $foreignCommand)
+    Set-Item -LiteralPath $commandKey -Value $foreignCommand -ErrorAction Stop
     New-Item -Path $runKey -ErrorAction SilentlyContinue | Out-Null
-    (Get-Item -LiteralPath $runKey).SetValue('Klakk', $foreignStartup)
+    New-ItemProperty -LiteralPath $runKey -Name 'Klakk' -Value $foreignStartup -PropertyType String -ErrorAction Stop | Out-Null
     Invoke-Scoop -Arguments @('uninstall','klakk')
     if ((Get-Item -LiteralPath $commandKey).GetValue('') -ne $foreignCommand -or
         (Get-Item -LiteralPath $runKey).GetValue('Klakk') -ne $foreignStartup -or (Test-Path $exePath)) {
@@ -120,7 +120,7 @@ try {
     Remove-ItemProperty -LiteralPath $runKey -Name Klakk -ErrorAction Stop
 
     Invoke-Scoop -Arguments @('install', $fixture, '--arch', $archOption)
-    (Get-Item -LiteralPath $runKey).SetValue('Klakk', ('"{0}" --background' -f $currentExe))
+    New-ItemProperty -LiteralPath $runKey -Name 'Klakk' -Value ('"{0}" --background' -f $currentExe) -PropertyType String -ErrorAction Stop | Out-Null
     Invoke-Scoop -Arguments @('uninstall','klakk')
     if ((Test-Path $protocol) -or (Get-ItemProperty -LiteralPath $runKey -Name Klakk -ErrorAction SilentlyContinue) -or (Test-Path $exePath)) {
         throw 'The final uninstall did not clean the Scoop-owned registry and app files.'
