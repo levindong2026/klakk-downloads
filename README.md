@@ -120,7 +120,7 @@ Open it in the folder where you saved the installer. These commands read the fil
 Get-FileHash -LiteralPath '.\Klakk-1.4.4-Windows-Setup.exe' -Algorithm SHA256 | Format-List Algorithm,Hash
 ```
 
-The first command prints the byte count. The second prints the complete hash. If your browser renamed the installer, use the filename it saved and compare the result with the matching row above. Renaming a file does not change its hash.
+The first command prints the byte count. The second prints the complete hash. If your browser renamed the installer, use the filename it saved and compare the result with the matching row above. Renaming a file does not change its hash. If either value differs, get a fresh copy from the [official Windows download](https://tryklakk.com/en/windows/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads&utm_content=readme_windows_checksum_recovery#website-windows) before opening the file.
 
 On Mac, use Terminal:
 
