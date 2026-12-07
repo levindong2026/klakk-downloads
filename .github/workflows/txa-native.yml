@@ -1,0 +1,28 @@
+name: TXA isolated official EXE lifecycle
+on:
+  push:
+    branches: ['codex/txa-native-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'levindong2026/klakk-downloads'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            architecture: X64
+          - runner: windows-11-arm
+            architecture: Arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the vendor EXE through the pinned TXA releases in a disposable runner
+        shell: pwsh
+        env:
+          EXPECTED_ARCHITECTURE: ${{ matrix.architecture }}
+        run: ./qa/Test-TxaInstaller.ps1

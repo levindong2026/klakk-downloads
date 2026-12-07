@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TXAVL/txa-repo/81e1c0073b9e78abc59c7efaca02b41c5f81d3f3/tools/src/txa/schemas/about.schema.json
+txa: 1
+kind: about
+ref: 'TXAVL.Klakk@1.4.4'
+lang: vi-VN
+name: Klakk
+publisher: Klakk
+author: Levin
+summary: Phát âm thanh bàn phím cơ khi bạn gõ trong các ứng dụng Windows.
+description: >-
+  Chọn trong 14 bộ âm thanh và điều chỉnh âm lượng. Bạn có thể nghe thử trên
+  trang web chính thức trước khi cài đặt. Bộ cài Windows 1.4.4 chính thức
+  chưa được ký số và tự chọn bản x64 hoặc ARM64 phù hợp với máy. Ứng dụng
+  không hỗ trợ Windows ở chế độ S. Thời gian dùng thử ba ngày bắt đầu khi
+  bạn mở Klakk lần đầu. Giấy phép Windows có giá 6,99 USD, thanh toán một
+  lần, chưa gồm thuế áp dụng và dùng được trên tối đa ba thiết bị Windows
+  tương thích. Xem trang Windows chính thức để kiểm tra yêu cầu hệ thống
+  và xác minh bộ cài.
+homepage: https://tryklakk.com/en/windows/
+license:
+  name: Proprietary
+  url: https://tryklakk.com/en/terms/

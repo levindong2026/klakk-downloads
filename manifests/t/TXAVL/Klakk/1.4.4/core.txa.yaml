@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TXAVL/txa-repo/81e1c0073b9e78abc59c7efaca02b41c5f81d3f3/tools/src/txa/schemas/core.schema.json
+txa: 1
+kind: core
+package:
+  id: TXAVL.Klakk
+  version: '1.4.4'
+  channel: stable
+  alias: klakk
+locale:
+  default: en-US
+tags:
+  - audio
+  - keyboard
+  - keyboard-sound
+  - typing

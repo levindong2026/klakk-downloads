@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TXAVL/txa-repo/81e1c0073b9e78abc59c7efaca02b41c5f81d3f3/tools/src/txa/schemas/build.schema.json
+txa: 1
+kind: build
+ref: 'TXAVL.Klakk@1.4.4'
+platform:
+  os: windows
+  min_build: '10.0.17763'
+scope: user
+targets:
+  - arch: x64
+    engine: inno
+    source:
+      url: https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe
+      sha256: 65413B1048FF189186CFC683ED00FEB6BC7E39F711930BB24E5A0A1EFF54E406
+      size: 116945602
+    switches:
+      silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+      progress: /SILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+  - arch: arm64
+    engine: inno
+    source:
+      url: https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe
+      sha256: 65413B1048FF189186CFC683ED00FEB6BC7E39F711930BB24E5A0A1EFF54E406
+      size: 116945602
+    switches:
+      silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+      progress: /SILENT /SUPPRESSMSGBOXES /NORESTART /SP-

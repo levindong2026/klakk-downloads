@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TXAVL/txa-repo/81e1c0073b9e78abc59c7efaca02b41c5f81d3f3/tools/src/txa/schemas/about.schema.json
+txa: 1
+kind: about
+ref: 'TXAVL.Klakk@1.4.4'
+lang: en-US
+name: Klakk
+publisher: Klakk
+author: Levin
+summary: Play mechanical keyboard sounds as you type in Windows apps.
+description: >-
+  Choose from 14 sound packs and adjust their volume. Hear samples on the
+  official website before installing. The official Windows 1.4.4 installer is
+  unsigned and selects the native x64 or ARM64 app for your PC. Windows S mode
+  is unsupported. The three-day trial starts when you first open Klakk. The
+  Windows license costs US$6.99 once, plus applicable tax, for up to three
+  compatible Windows devices. Check the official Windows page for current
+  system requirements and installer verification.
+homepage: https://tryklakk.com/en/windows/
+license:
+  name: Proprietary
+  url: https://tryklakk.com/en/terms/
