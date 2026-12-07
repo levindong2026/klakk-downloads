@@ -63,10 +63,12 @@ $foreignStartup = '"{0}" --background' -f $foreignExe
 $knownHash = '65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406'
 
 try {
-    New-Item -Path $innoKey -ErrorAction Stop | Out-Null
-    $guardKey = Get-Item -LiteralPath $innoKey
-    $separateUninstaller = '"{0}"' -f (Join-Path $unrelated 'unins000.exe')
-    $guardKey.SetValue('UninstallString', $separateUninstaller)
+    # A clean CI profile may not have the parent Uninstall key yet.
+    $guardKey = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($innoKey.Substring('HKCU:\'.Length))
+    try {
+        $separateUninstaller = '"{0}"' -f (Join-Path $unrelated 'unins000.exe')
+        $guardKey.SetValue('UninstallString', $separateUninstaller)
+    } finally { $guardKey.Dispose() }
     Invoke-Scoop -Arguments @('install', $fixture, '--arch', $archOption) -ExpectedFailure 'Another Klakk installation is registered'
     if ((Get-Item -LiteralPath $innoKey).GetValue('UninstallString') -ne $separateUninstaller -or (Test-Path $protocol)) {
         throw 'Another installer was changed by the rejected attempt.'
