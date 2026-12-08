@@ -1,0 +1,222 @@
+name: Winzard pinned ConsoleSmoke verified Git invocation
+
+on:
+  push:
+    branches: [codex/qa-winzard-console-smoke-b790436-r3]
+
+permissions: {}
+
+jobs:
+  console-smoke:
+    if: github.event.repository.private == false && github.event.created && !github.event.deleted
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - name: Verify pinned public source and Windows smoke
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $sourceCommit = 'b79043628cafe90aa5b50881f83c64de70dda6df'
+          $patchSha = 'D442A8C9BDCB05F7495EAD5CBFA1509686B34BFFEB1A30CF3FB613B7C0AAF496'
+          $wpiBeforeSha = '21CD47B3761F994EE9889E43C5BF48DC25D44EAC7B0B14D7B1FBE7FFA612D127'
+          $wpiAfterSha = '365CC210136AD0ECEC555BB6E34E288087E46CACBD3E1007606287A99DFCBE96'
+          $launcherSha = '47F4F8680D9C8283C3813120DE5BFE3B224D87C05FD0702C08963867ED33B37A'
+          $tempRoot = Join-Path $env:RUNNER_TEMP ([Guid]::NewGuid().ToString('N'))
+          $source = Join-Path $tempRoot 'source'
+          $stdoutPath = Join-Path $tempRoot 'upstream.stdout'
+          $stderrPath = Join-Path $tempRoot 'upstream.stderr'
+          $stage = 'provision'
+          $result = 2
+          try {
+              $empty = Join-Path $tempRoot 'git-empty'
+              $childTemp = Join-Path $tempRoot 'child-temp'
+              New-Item -ItemType Directory -Path $tempRoot | Out-Null
+              New-Item -ItemType Directory -Path $empty,$childTemp | Out-Null
+              $gitLog = Join-Path $tempRoot 'source.raw'
+              $globalGit = Join-Path $tempRoot 'git-empty.config'
+              [IO.File]::WriteAllBytes($globalGit, [byte[]]@())
+              Get-ChildItem Env: | Where-Object Name -like 'GIT_*' | ForEach-Object {
+                  [Environment]::SetEnvironmentVariable($_.Name, $null, 'Process')
+              }
+              $env:GIT_CONFIG_NOSYSTEM = '1'
+              $env:GIT_CONFIG_GLOBAL = $globalGit
+              $env:GIT_TERMINAL_PROMPT = '0'
+              $env:GCM_INTERACTIVE = 'Never'
+              $stage = 'source-git-discovery'
+              $git = (Get-Command git.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Path
+              if (-not $git -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'Git executable missing' }
+
+              function Invoke-QuietGit([string[]]$GitArgs, [switch]$Capture) {
+                  $info = [Diagnostics.ProcessStartInfo]::new()
+                  $info.FileName = $git
+                  $info.WorkingDirectory = $tempRoot
+                  $info.UseShellExecute = $false
+                  $info.CreateNoWindow = $true
+                  $info.RedirectStandardInput = $true
+                  $info.RedirectStandardOutput = $true
+                  $info.RedirectStandardError = $true
+                  foreach ($arg in (@('-c','credential.helper=','-c',"core.hooksPath=$empty") + $GitArgs)) {
+                      $info.ArgumentList.Add($arg)
+                  }
+                  $native = [Diagnostics.Process]::new()
+                  $localOut = $null
+                  $localErr = $null
+                  $active = $false
+                  $gitPhase = 'log-files'
+                  try {
+                      $localOut = [IO.File]::Open($gitLog, [IO.FileMode]::Create)
+                      $localErr = [IO.File]::Open((Join-Path $tempRoot 'git.stderr'), [IO.FileMode]::Create)
+                      $native.StartInfo = $info
+                      $gitPhase = 'start'
+                      $active = $native.Start()
+                      if (-not $active) { throw 'Git process did not start' }
+                      $gitPhase = 'streams'
+                      $native.StandardInput.Close()
+                      $outCopy = $native.StandardOutput.BaseStream.CopyToAsync($localOut)
+                      $errCopy = $native.StandardError.BaseStream.CopyToAsync($localErr)
+                      $gitPhase = 'wait'
+                      if (-not $native.WaitForExit(60000)) { throw [TimeoutException]::new() }
+                      $gitPhase = 'drain'
+                      $outCopy.GetAwaiter().GetResult()
+                      $errCopy.GetAwaiter().GetResult()
+                      $gitExit = $native.ExitCode
+                  } catch {
+                      [Console]::WriteLine(('git.phase={0}' -f $gitPhase))
+                      throw
+                  } finally {
+                      if ($active -and -not $native.HasExited) { $native.Kill($true); $native.WaitForExit() }
+                      if ($localOut) { $localOut.Dispose() }
+                      if ($localErr) { $localErr.Dispose() }
+                      $native.Dispose()
+                  }
+                  if ($gitExit -ne 0) {
+                      [Console]::WriteLine(('git-exit={0}' -f $gitExit))
+                      throw 'public Git operation failed'
+                  }
+                  if ($Capture) { Get-Content -LiteralPath $gitLog -Encoding utf8 }
+              }
+
+              $stage = 'source-git-init'
+              Invoke-QuietGit -GitArgs @('init','--quiet',"--template=$empty",$source)
+              $stage = 'source-git-fetch'
+              Invoke-QuietGit -GitArgs @('-C',$source,'fetch','--quiet','--depth=1','--no-tags','--no-recurse-submodules','https://github.com/Rebel1487/Winzard.git',$sourceCommit)
+              $stage = 'source-head-pin'
+              $confirmed = @(Invoke-QuietGit -GitArgs @('-C',$source,'rev-parse','FETCH_HEAD') -Capture)
+              if ($confirmed.Count -ne 1 -or $confirmed[0] -cne $sourceCommit) { throw 'source pin mismatch' }
+              $stage = 'source-git-checkout'
+              Invoke-QuietGit -GitArgs @('-C',$source,'checkout','--quiet','--detach',$sourceCommit)
+              $stage = 'source-wpi-before-hash'
+              if ((Get-FileHash (Join-Path $source 'WPI_Moderno.ps1')).Hash -cne $wpiBeforeSha) { throw 'base script hash mismatch' }
+              $stage = 'source-launcher-before-hash'
+              if ((Get-FileHash (Join-Path $source 'Iniciar_WPI.bat')).Hash -cne $launcherSha) { throw 'launcher hash mismatch' }
+              Write-Output 'source-lock=PASS'
+
+              $stage = 'patch-scope'
+              $patchPath = Join-Path $tempRoot 'WINZARD-KLAKK.patch'
+              $patchBase64 = @'
+          ZGlmZiAtLWdpdCBhL0hBU0hFUy5zaGEyNTYgYi9IQVNIRVMuc2hhMjU2CmluZGV4IDA3YmRmZWQuLjg0ZmIzYWQgMTAwNjQ0Ci0tLSBhL0hBU0hFUy5zaGEyNTYKKysrIGIvSEFTSEVTLnNoYTI1NgpAQCAtMSwyICsxLDIgQEAKLTIxQ0Q0N0IzNzYxRjk5NEVFOTg4OUU0M0M1QkY0OERDMjVENDRFQUM3QjBCMTREN0IxRkJFN0ZGQTYxMkQxMjcgIFdQSV9Nb2Rlcm5vLnBzMQorMzY1Q0MyMTAxMzZBRDBFQ0VDNTU1QkI2RTM0RTI4ODA4N0U0NkNBQ0JEM0UxMDA3NjA2Mjg3QTk5REZDQkU5NiAgV1BJX01vZGVybm8ucHMxCiA0N0Y0Rjg2ODBEOUM4MjgzQzM4MTMxMjBERTVCRkUzQjIyNEQ4N0MwNUZEMDcwMkMwODk2Mzg2N0VEMzNCMzdBICBJbmljaWFyX1dQSS5iYXQKZGlmZiAtLWdpdCBhL1dQSV9Nb2Rlcm5vLnBzMSBiL1dQSV9Nb2Rlcm5vLnBzMQppbmRleCBiNmU2OWZkLi4wYzlkOWVhIDEwMDY0NAotLS0gYS9XUElfTW9kZXJuby5wczEKKysrIGIvV1BJX01vZGVybm8ucHMxCkBAIC0xNjg3LDYgKzE2ODcsNyBAQCAkY2F0YWxvZyA9IEAoCiAgICAgQHtDYXQ9J1V0aWxpZGFkZXMnOyAgICAgICBOYW1lPSdIdWdvIChleHRlbmRlZCknOyAgICAgICAgICAgSWQ9J0h1Z28uSHVnby5FeHRlbmRlZCd9CiAgICAgQHtDYXQ9J1V0aWxpZGFkZXMnOyAgICAgICBOYW1lPSdIeEQgSGV4IEVkaXRvcic7ICAgICAgICAgICAgSWQ9J01ITmV4dXMuSHhEJ30KICAgICBAe0NhdD0nVXRpbGlkYWRlcyc7ICAgICAgIE5hbWU9J0pQRUdWaWV3JzsgICAgICAgICAgICAgICAgICBJZD0nc3lsaWtjLkpQRUdWaWV3J30KKyAgICBAe0NhdD0nVXRpbGlkYWRlcyc7ICAgICAgIE5hbWU9J0tsYWtrJzsgICAgICAgICAgICAgICAgICAgICBJZD0nS2xha2suS2xha2snfQogICAgIEB7Q2F0PSdVdGlsaWRhZGVzJzsgICAgICAgTmFtZT0nTVNFZGdlUmVkaXJlY3QnOyAgICAgICAgICAgIElkPSdyY21hZWhsLk1TRWRnZVJlZGlyZWN0J30KICAgICBAe0NhdD0nVXRpbGlkYWRlcyc7ICAgICAgIE5hbWU9J05BUFMyIChlc2NhbmVyIGRvY3MpJzsgICAgICBJZD0nQ3lhbmZpc2guTkFQUzInfQogICAgIEB7Q2F0PSdVdGlsaWRhZGVzJzsgICAgICAgTmFtZT0nTmFuYVppcCc7ICAgICAgICAgICAgICAgICAgIElkPSdNMlRlYW0uTmFuYVppcCd9CkBAIC0yMDg4LDYgKzIwODksNyBAQCAkQXBwRGVzYyA9IEB7CiAgICAgJ0h1Z28uSHVnby5FeHRlbmRlZCcgPSAnR2VuZXJhZG9yIGRlIHNpdGlvcyB3ZWIgZXN0YXRpY29zIHVsdHJhcmFwaWRvLicKICAgICAnTUhOZXh1cy5IeEQnID0gJ0VkaXRvciBoZXhhZGVjaW1hbCByYXBpZG8gcGFyYSBhcmNoaXZvcyB5IG1lbW9yaWEuJwogICAgICdzeWxpa2MuSlBFR1ZpZXcnID0gJ1Zpc29yIGRlIGltYWdlbmVzIG1pbmltbyB5IGZ1Z2F6OiBhYnJlLCBtaXJhLCBjaWVycmEuJworICAgICdLbGFray5LbGFraycgPSAnU29uaWRvcyBkZSB0ZWNsYWRvIGFsIGVzY3JpYmlyLiBQcnVlYmEgZGUgMyBkw61hczsgcGFnbyDDum5pY28gZGUgVVMkNi45OSBtw6FzIGltcHVlc3RvcyBhcGxpY2FibGVzLicKICAgICAncmNtYWVobC5NU0VkZ2VSZWRpcmVjdCcgPSAnUmVkaXJpZ2UgbG9zIGVubGFjZXMgZm9yemFkb3MgZGUgRWRnZSBhIHR1IG5hdmVnYWRvciBmYXZvcml0by4nCiAgICAgJ0N5YW5maXNoLk5BUFMyJyA9ICdFc2NhbmVhIGRvY3VtZW50b3MgYSBQREYgY29uIE9DUiwgZmFjaWwgeSBsaWJyZS4nCiAgICAgJ00yVGVhbS5OYW5hWmlwJyA9ICc3LVppcCBtb2Rlcm5pemFkbyBwYXJhIFdpbmRvd3MgMTEgY29uIG1lbnUgY29udGV4dHVhbCBudWV2by4nCkBAIC0yNDQyLDYgKzI0NDQsNyBAQCAkQXBwRGVzY0VuID0gQHsKICAgICAnSHVnby5IdWdvLkV4dGVuZGVkJyA9ICdVbHRyYS1mYXN0IHN0YXRpYyBzaXRlIGdlbmVyYXRvci4nCiAgICAgJ01ITmV4dXMuSHhEJyA9ICdGYXN0IGhleCBlZGl0b3IgZm9yIGZpbGVzIGFuZCBtZW1vcnkuJwogICAgICdzeWxpa2MuSlBFR1ZpZXcnID0gJ1RpbnksIGluc3RhbnQgaW1hZ2Ugdmlld2VyOiBvcGVuLCBsb29rLCBjbG9zZS4nCisgICAgJ0tsYWtrLktsYWtrJyA9ICdLZXlib2FyZCBzb3VuZHMgYXMgeW91IHR5cGUuIDMtZGF5IHRyaWFsLCB0aGVuIFVTJDYuOTkgb25lLXRpbWUgcGx1cyBhcHBsaWNhYmxlIHRheC4nCiAgICAgJ3JjbWFlaGwuTVNFZGdlUmVkaXJlY3QnID0gJ1JlZGlyZWN0cyBmb3JjZWQgRWRnZSBsaW5rcyB0byB5b3VyIGZhdm9yaXRlIGJyb3dzZXIuJwogICAgICdDeWFuZmlzaC5OQVBTMicgPSAnU2NhbiBkb2N1bWVudHMgdG8gUERGIHdpdGggT0NSLCBlYXN5IGFuZCBmcmVlLicKICAgICAnTTJUZWFtLk5hbmFaaXAnID0gJ01vZGVybml6ZWQgNy1aaXAgZm9yIFdpbmRvd3MgMTEgd2l0aCB0aGUgbmV3IGNvbnRleHQgbWVudS4nCg==
+          '@
+              [IO.File]::WriteAllBytes($patchPath, [Convert]::FromBase64String($patchBase64))
+              if ((Get-FileHash $patchPath).Hash -cne $patchSha) { throw 'patch hash mismatch' }
+              Invoke-QuietGit -GitArgs @('-C',$source,'apply','--cached','--check',$patchPath)
+              Invoke-QuietGit -GitArgs @('-C',$source,'apply','--cached',$patchPath)
+              Invoke-QuietGit -GitArgs @('-C',$source,'diff','--cached','--check',$sourceCommit)
+              $scope = @(Invoke-QuietGit -GitArgs @('-C',$source,'diff','--cached','--name-only',$sourceCommit) -Capture)
+              if (($scope -join ',') -cne 'HASHES.sha256,WPI_Moderno.ps1') { throw 'patch scope mismatch' }
+              Invoke-QuietGit -GitArgs @('-C',$source,'checkout-index','--force','--','HASHES.sha256','WPI_Moderno.ps1')
+              if ((Get-FileHash (Join-Path $source 'WPI_Moderno.ps1')).Hash -cne $wpiAfterSha) { throw 'patched CRLF script hash mismatch' }
+              if ((Get-FileHash (Join-Path $source 'Iniciar_WPI.bat')).Hash -cne $launcherSha) { throw 'launcher changed' }
+              Write-Output 'patch-scope=PASS'
+
+              $stage = 'upstream-smoke'
+              $system32 = Join-Path $env:SystemRoot 'System32'
+              $legacyPS = Join-Path $system32 'WindowsPowerShell\v1.0\powershell.exe'
+              $info = [Diagnostics.ProcessStartInfo]::new()
+              $info.FileName = $legacyPS
+              $info.WorkingDirectory = $source
+              $info.UseShellExecute = $false
+              $info.RedirectStandardInput = $true
+              $info.RedirectStandardOutput = $true
+              $info.RedirectStandardError = $true
+              foreach ($argument in @('-NoProfile','-ExecutionPolicy','Bypass','-File','.\Verificar_Proyecto.ps1','-ConsoleSmoke')) {
+                  $info.ArgumentList.Add($argument)
+              }
+              $info.Environment.Clear()
+              foreach ($key in @('SystemRoot','SystemDrive','windir','ComSpec','ProgramFiles','ProgramFiles(x86)','ProgramW6432','ProgramData','ALLUSERSPROFILE','USERPROFILE','HOMEDRIVE','HOMEPATH','LOCALAPPDATA','APPDATA','USERNAME','COMPUTERNAME','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS','PATHEXT')) {
+                  $value = [Environment]::GetEnvironmentVariable($key)
+                  if ($null -ne $value) { $info.Environment[$key] = $value }
+              }
+              $info.Environment['PATH'] = @($system32,($env:SystemRoot),(Join-Path $system32 'Wbem'),(Split-Path -Parent $legacyPS)) -join ';'
+              $info.Environment['TEMP'] = $childTemp
+              $info.Environment['TMP'] = $childTemp
+
+              $process = [Diagnostics.Process]::new()
+              $rawOut = $null
+              $rawErr = $null
+              $started = $false
+              try {
+                  $rawOut = [IO.File]::Open($stdoutPath, [IO.FileMode]::CreateNew)
+                  $rawErr = [IO.File]::Open($stderrPath, [IO.FileMode]::CreateNew)
+                  $process.StartInfo = $info
+                  $started = $process.Start()
+                  if (-not $started) { throw 'Windows verifier launch failed' }
+                  $process.StandardInput.Close()
+                  $outCopy = $process.StandardOutput.BaseStream.CopyToAsync($rawOut)
+                  $errCopy = $process.StandardError.BaseStream.CopyToAsync($rawErr)
+                  $process.WaitForExit()
+                  $outCopy.GetAwaiter().GetResult()
+                  $errCopy.GetAwaiter().GetResult()
+                  $upstreamExit = $process.ExitCode
+              } finally {
+                  if ($started -and -not $process.HasExited) { $process.Kill($true) }
+                  if ($rawOut) { $rawOut.Dispose() }
+                  if ($rawErr) { $rawErr.Dispose() }
+                  $process.Dispose()
+              }
+
+              if ($upstreamExit -ne 0) { $result = $upstreamExit }
+              Write-Output ('upstream_exit={0}' -f $upstreamExit)
+              $stage = 'redacted-result'
+              $rawText = [IO.File]::ReadAllText($stdoutPath, [Text.Encoding]::Default)
+              $rawText = [regex]::Replace($rawText, ([string][char]27 + '\[[0-9;]*m'), '')
+              $lines = $rawText -split '\r?\n'
+              $missing = 0
+              foreach ($language in @('ES','EN')) {
+                  foreach ($option in @('help','version','selftest','dry')) {
+                      $successLine = '[OK]   Smoke {0} /{1} OK' -f $language,$option
+                      $status = if (@($lines -ceq $successLine).Count -eq 1) { 'PASS' } else { $missing++; 'NOT-PASSED' }
+                      Write-Output ('smoke.{0}.{1}={2}' -f $language,$option,$status)
+                  }
+              }
+              $guiStatus = if (@($lines -ceq '[OK]   SelfTestGui WPI OK').Count -eq 1) { 'PASS' } else { $missing++; 'NOT-PASSED' }
+              Write-Output ('smoke.GUI={0}' -f $guiStatus)
+              $summaryPattern = '^Checks: ([0-9]{1,4})  OK: ([0-9]{1,4})  WARN: ([0-9]{1,4})  FAIL: ([0-9]{1,4})$'
+              $matches = @($lines | ForEach-Object { [regex]::Match($_, $summaryPattern) } | Where-Object Success)
+              $summaryValid = $false
+              if ($matches.Count -eq 1) {
+                  $counts = @(1..4 | ForEach-Object { [int]$matches[0].Groups[$_].Value })
+                  $summaryValid = $counts[0] -eq ($counts[1] + $counts[2] + $counts[3]) -and $counts[1] -ge 9 -and $counts[3] -eq 0
+                  Write-Output ('checks={0} ok={1} warn={2} fail={3}' -f $counts)
+              } else { Write-Output 'counts=UNAVAILABLE' }
+              if ($upstreamExit -eq 0 -and $summaryValid -and $missing -eq 0) { $result = 0 }
+          } catch {
+              Write-Output ('{0}=FAIL' -f $stage)
+              $failure = $_.Exception.GetBaseException()
+              if ($failure -is [ComponentModel.Win32Exception]) {
+                  Write-Output ('failure.win32={0}' -f $failure.NativeErrorCode)
+              } elseif ($failure -is [TimeoutException]) {
+                  Write-Output 'failure=timeout'
+              } elseif ($failure -is [IO.IOException]) {
+                  Write-Output 'failure=io'
+              } elseif ($failure -is [Management.Automation.ParameterBindingException]) {
+                  Write-Output 'failure=parameter-binding'
+              } else {
+                  Write-Output 'failure=other'
+              }
+          } finally {
+              Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
+          }
+          if ($result -eq 0) { Write-Output 'console_smoke=PASS' }
+          else { Write-Output 'console_smoke=FAIL' }
+          exit $result
