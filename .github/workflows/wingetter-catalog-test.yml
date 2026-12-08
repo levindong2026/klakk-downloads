@@ -1,0 +1,54 @@
+name: Wingetter catalog validation
+on:
+  push:
+    branches: [codex/wingetter-catalog-test]
+permissions: {}
+jobs:
+  catalog:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Verify and test the reviewed public catalog patch
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSEdition -ne 'Desktop') { throw 'Expected Windows PowerShell' }
+          $root = Join-Path $env:RUNNER_TEMP 'wingetter-catalog-review'
+          $env:APPDATA = Join-Path $root 'appdata'
+          $env:LOCALAPPDATA = Join-Path $root 'localappdata'
+          $env:TEMP = Join-Path $root 'temp'
+          foreach ($path in @($root,$env:APPDATA,$env:LOCALAPPDATA,$env:TEMP)) { New-Item -ItemType Directory $path | Out-Null }
+          $patch = Join-Path $root 'klakk.patch'
+          [IO.File]::WriteAllBytes($patch,[Convert]::FromBase64String('LS0tIGEvY2F0YWxvZy93aW5nZXQuanNvbgorKysgYi9jYXRhbG9nL3dpbmdldC5qc29uCkBAIC0zLDcgKzMsNyBAQAogICAgICJ2ZXJzaW9uIjogICJ2Ni4zLjAiLAogICAgICJjYW5vbmljYWxGaWxlIjogICJjYXRhbG9nL3dpbmdldC5qc29uIiwKICAgICAiZW1iZWRkZWRGYWxsYmFja0ZpbGUiOiAgInNyYy9XaW5nZXR0ZXIuQ2F0YWxvZy5wczEiLAotICAgICJhcHBDb3VudCI6ICA3NjUsCisgICAgImFwcENvdW50IjogIDc2NiwKICAgICAiY2F0ZWdvcnlDb3VudCI6ICAzOSwKICAgICAiY2F0ZWdvcmllcyI6ICBbCiAgICAgICAgICAgICAgICAgICAgICAgIHsKQEAgLTQ4Miw3ICs0ODIsNyBAQAogICAgICAgICAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAibmFtZSI6ICAiTXVzaWMgXHUwMDI2IEF1ZGlvIiwKLSAgICAgICAgICAgICAgICAgICAgICAgICAgICJjb3VudCI6ICAxOCwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICJjb3VudCI6ICAxOSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICJhcHBzIjogIFsKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJuYW1lIjogICJTcG90aWZ5IiwKQEAgLTUxOSw2ICs1MTksMTIgQEAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIndpbmdldElkIjogICJBdWRhY2l0eS5BdWRhY2l0eSIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJpY29uRG9tYWluIjogICJhdWRhY2l0eXRlYW0ub3JnIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgImljb25VcmwiOiAgImh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vczIvZmF2aWNvbnM/c3o9MzJcdTAwMjZkb21haW49YXVkYWNpdHl0ZWFtLm9yZyIKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB9LAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHsKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIm5hbWUiOiAgIktsYWtrIiwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIndpbmdldElkIjogICJLbGFray5LbGFrayIsCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJpY29uRG9tYWluIjogICJ0cnlrbGFray5jb20iLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiaWNvblVybCI6ICAiaHR0cHM6Ly90cnlrbGFray5jb20vYXNzZXRzL2ltYWdlcy9sb2dvLnBuZyIKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIm5hbWUiOiAgIldpbmFtcCIsCi0tLSBhL1JFQURNRS5tZAorKysgYi9SRUFETUUubWQKQEAgLTEsMTAgKzEsMTAgQEAKICMgV2luZ2V0dGVyCiAKLUEgUG93ZXJTaGVsbCBHVUkgZm9yIHBpY2tpbmcgV2luZG93cyBzb2Z0d2FyZSBhbmQgaW5zdGFsbGluZyBpdCBpbiBidWxrIHdpdGggW1dpbmRvd3MgUGFja2FnZSBNYW5hZ2VyICh3aW5nZXQpXShodHRwczovL2xlYXJuLm1pY3Jvc29mdC5jb20vZW4tdXMvd2luZG93cy9wYWNrYWdlLW1hbmFnZXIvd2luZ2V0LykuIFRoaW5rIE5pbml0ZSwgYnV0IHdpdGggNzY1IGFwcHMgYW5kIGZ1bGwgd2luZ2V0IGludGVncmF0aW9uLgorQSBQb3dlclNoZWxsIEdVSSBmb3IgcGlja2luZyBXaW5kb3dzIHNvZnR3YXJlIGFuZCBpbnN0YWxsaW5nIGl0IGluIGJ1bGsgd2l0aCBbV2luZG93cyBQYWNrYWdlIE1hbmFnZXIgKHdpbmdldCldKGh0dHBzOi8vbGVhcm4ubWljcm9zb2Z0LmNvbS9lbi11cy93aW5kb3dzL3BhY2thZ2UtbWFuYWdlci93aW5nZXQvKS4gVGhpbmsgTmluaXRlLCBidXQgd2l0aCA3NjYgYXBwcyBhbmQgZnVsbCB3aW5nZXQgaW50ZWdyYXRpb24uCiAKICFbUG93ZXJTaGVsbF0oaHR0cHM6Ly9pbWcuc2hpZWxkcy5pby9iYWRnZS9Qb3dlclNoZWxsLTUuMSstYmx1ZT9sb2dvPXBvd2Vyc2hlbGwmbG9nb0NvbG9yPXdoaXRlKQogIVtWZXJzaW9uXShodHRwczovL2ltZy5zaGllbGRzLmlvL2JhZGdlL3ZlcnNpb24tdjYuMy4wLWJsdWUpCi0hW0FwcHNdKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvQXBwcy03NjUtZ3JlZW4pCishW0FwcHNdKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvQXBwcy03NjYtZ3JlZW4pCiAhW0NhdGVnb3JpZXNdKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvQ2F0ZWdvcmllcy0zOS1vcmFuZ2UpCiAhW0xpY2Vuc2VdKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvTGljZW5zZS1NSVQteWVsbG93KQogCkBAIC0zMCw3ICszMCw3IEBACiAKICMjIEZlYXR1cmVzCiAKLVdpbmdldHRlciBzaGlwcyAqKjc2NSBhcHBsaWNhdGlvbnMqKiBhY3Jvc3MgKiozOSBjYXRlZ29yaWVzKiouCitXaW5nZXR0ZXIgc2hpcHMgKio3NjYgYXBwbGljYXRpb25zKiogYWNyb3NzICoqMzkgY2F0ZWdvcmllcyoqLgogCiAjIyMgRmluZGluZyBhcHBzCiAKQEAgLTEwOSw3ICsxMDksNyBAQAogfCBGaWxlIE1hbmFnZW1lbnQgfCAzMSB8IHwgR2FtaW5nIHwgMjggfAogfCBEZXNrdG9wIEN1c3RvbWl6YXRpb24gfCAyMyB8IHwgVmlkZW8gVG9vbHMgfCAyMyB8CiB8IEltYWdpbmcgJiBEZXNpZ24gfCAyMiB8IHwgTm90ZS1UYWtpbmcgfCAyMCB8Ci18IFdlYiBCcm93c2VycyB8IDIwIHwgfCBNdXNpYyAmIEF1ZGlvIHwgMTggfAorfCBXZWIgQnJvd3NlcnMgfCAyMCB8IHwgTXVzaWMgJiBBdWRpbyB8IDE5IHwKIHwgTWVkaWEgUGxheWVycyB8IDE3IHwgfCBDbG91ZCAmIERldk9wcyB8IDE2IHwKIHwgU2VjdXJpdHkgfCAxNiB8IHwgU2NpZW5jZSAmIEVkdWNhdGlvbiB8IDE1IHwKIHwgUHJvZHVjdGl2aXR5IHwgMTQgfCB8IFZQTiAmIFByaXZhY3kgfCAxNCB8Ci0tLSBhL1dpbmdldHRlci5wczEKKysrIGIvV2luZ2V0dGVyLnBzMQpAQCAtNyw3ICs3LDcgQEAKICAgICBGZWF0dXJlczogRGFyay9MaWdodCBtb2RlLCBjYXRlZ29yeSBzaWRlYmFyLCBjb2xsYXBzZS9leHBhbmQsIGluc3RhbGxlZCBhcHAgZGV0ZWN0aW9uLAogICAgIGluc3RhbGwvdXBkYXRlIG1vZGVzLCBzaGlmdC1jbGljayBzZWxlY3Rpb24sIHBlci1hcHAgbG9nIHBhbmVsLCB0b2FzdCBub3RpZmljYXRpb25zLAogICAgIHBhcmFsbGVsIGljb24gbG9hZGluZywgYXBwIGljb25zIHdpdGggY2FjaGluZywgc2VhcmNoIGZpbHRlciwgcGFja2FnZSBncm91cHMKLSAgICAoc2F2ZS9sb2FkL2V4cG9ydCBhcyBQUzEgb3IgSlNPTiksIDc2NSBhcHBzIGFjcm9zcyAzOSBjYXRlZ29yaWVzLgorICAgIChzYXZlL2xvYWQvZXhwb3J0IGFzIFBTMSBvciBKU09OKSwgNzY2IGFwcHMgYWNyb3NzIDM5IGNhdGVnb3JpZXMuCiAuVkVSU0lPTgogICAgIDYuMy4wCiAjPgpAQCAtNjIsNyArNjIsNyBAQAogIyBFTkQgV2luZ2V0dGVyTW9kdWxlSGFzaGVzCiAKICMgQkVHSU4gV2luZ2V0dGVyQ2F0YWxvZ0hhc2gNCi0kU2NyaXB0OldpbmdldHRlckNhdGFsb2dIYXNoID0gJzM0QzIzQTBDQzM2NDI2NEJDRTQzMTlEQjkzNDEyOUMzN0U5MzNBOUI0NUZBRDk0N0NFNjQyMDhGQURENkQzNTAnDQorJFNjcmlwdDpXaW5nZXR0ZXJDYXRhbG9nSGFzaCA9ICc0MzFCODlENDc2MkVBRTQ5OUEzMzBGQzE4ODAwMEZENTlFRUM4MzM4MTZEREMxQkQxMDM3MUQ4M0I3OEVDODgyJw0KICMgRU5EIFdpbmdldHRlckNhdGFsb2dIYXNoCiAKIGZ1bmN0aW9uIEdldC1XaW5nZXR0ZXJGaWxlU2hhMjU2IHsK'))
+          if ((Get-FileHash -Algorithm SHA256 $patch).Hash.ToLowerInvariant() -cne 'c3d6c4b266da08489413503ec001c3d6831726ea82e2d9affe1bac1b156c9dd0') { throw 'Patch hash mismatch' }
+          $source = Join-Path $root 'source'
+          git -c core.autocrlf=false init $source
+          if ($LASTEXITCODE -ne 0) { throw 'git init failed' }
+          Set-Location $source
+          git -c credential.helper= fetch --depth=1 https://github.com/SysAdminDoc/Wingetter.git eacc042c7fef106930a04ab3a66be1bb2ee09a45
+          if ($LASTEXITCODE -ne 0) { throw 'git fetch failed' }
+          git -c core.autocrlf=false checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'git checkout failed' }
+          $resolved = git rev-parse --verify HEAD
+          if ($LASTEXITCODE -ne 0 -or ($resolved -join '').Trim() -cne 'eacc042c7fef106930a04ab3a66be1bb2ee09a45') { throw 'Source revision mismatch' }
+          $shell = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+          & $shell -NoLogo -NonInteractive -NoProfile -File .\tools\Test-Catalog.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Pristine catalog validation failed' }
+          git -c core.autocrlf=false apply --check $patch
+          if ($LASTEXITCODE -ne 0) { throw 'Catalog patch did not apply cleanly' }
+          git -c core.autocrlf=false apply $patch
+          if ($LASTEXITCODE -ne 0) { throw 'Catalog patch apply failed' }
+          $files = @(git diff --name-only)
+          if (($files -join '|') -cne 'README.md|Wingetter.ps1|catalog/winget.json') { throw "Unexpected files: $files" }
+          & $shell -NoLogo -NonInteractive -NoProfile -File .\tools\Sync-EmbeddedCatalog.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Group fallback sync failed' }
+          $files = @(git diff --name-only)
+          if (($files -join '|') -cne 'README.md|Wingetter.ps1|catalog/winget.json') { throw "Unexpected generated files: $files" }
+          if ((Get-FileHash -Algorithm SHA256 .\catalog\winget.json).Hash -cne '431B89D4762EAE499A330FC188000FD59EEC833816DDC1BD10371D83B78EC882') { throw 'Catalog file hash mismatch' }
+          & $shell -NoLogo -NonInteractive -NoProfile -File .\tools\Test-Catalog.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate catalog validation failed' }
+          $launcherHash = (Get-FileHash -Algorithm SHA256 .\Wingetter.ps1).Hash
+          & $shell -NoLogo -NonInteractive -NoProfile -File .\tools\Sync-LauncherManifest.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Launcher manifest validation failed' }
+          if ((Get-FileHash -Algorithm SHA256 .\Wingetter.ps1).Hash -cne $launcherHash) { throw 'Launcher regeneration changed the proposed bytes' }
+          Write-Host 'Exact source and three reviewed files validated with Windows PowerShell.'
