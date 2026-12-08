@@ -68,6 +68,7 @@ Klakk does not save typed text or upload raw key events. It uses key codes local
     <Application_URLs>
       <Application_Info_URL>https://tryklakk.com/en/windows/</Application_Info_URL>
       <Application_Icon_URL>https://tryklakk.com/assets/images/windows/klakk-icon-32.png</Application_Icon_URL>
+      <Application_Screenshot_URL>https://tryklakk.com/assets/images/windows/klakk-general-en-1.4.4.png</Application_Screenshot_URL>
       <Application_XML_File_URL>https://raw.githubusercontent.com/levindong2026/klakk-downloads/refs/heads/main/pad/klakk-windows.xml</Application_XML_File_URL>
     </Application_URLs>
     <Download_URLs>
