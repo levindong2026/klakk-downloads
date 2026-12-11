@@ -12,7 +12,7 @@
 
 ## Scoopをすでに使っている場合
 
-Klakkを終了します。手動や別のパッケージ管理ツールで導入したKlakkがある場合は、その方法で先にアンインストールしてください。このマニフェストは別のKlakk登録がある状態では停止します。
+Klakkを終了します。公式サイト、WinGet、Chocolateyから導入したKlakkは、切り替える前に元の方法でアンインストールしてください。別のScoopバケットから導入した場合や入手元が不明な場合は、更新や削除の前に[Klakkサポート](https://tryklakk.com/ja/support/)へご相談ください。このマニフェストは別のKlakk登録がある状態では停止します。
 
 ```powershell
 scoop bucket add klakk https://github.com/levindong2026/klakk-downloads
@@ -23,7 +23,7 @@ Scoopは共通の公式インストーラーのハッシュを検証し、現在
 
 ## 1.4.4の購入と更新
 
-[1.4.4](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4)では、購入の続行に更新が必要な場合、更新用ダウンロードのボタンから公式Windowsページへ進めます。Scoopから導入した場合は、下記の手順で更新してください。新規購入は引き続きtryklakk.com経由でCreemの決済画面を開き、購入後はKlakkに戻って有効化します。既存のPancake・Creemライセンスも引き続き利用できます。新規購入のWindows版ライセンスはWindows端末3台まで利用できます。
+[1.4.4](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4)では、購入の続行に更新が必要な場合、更新用ダウンロードのボタンから公式Windowsページへ進めます。Klakk公式のScoopバケットから導入した場合は、下記の手順で更新してください。新規購入は引き続きtryklakk.com経由でCreemの決済画面を開き、購入後はKlakkに戻って有効化します。既存のPancake・Creemライセンスも引き続き利用できます。新規購入のWindows版ライセンスはWindows端末3台まで利用できます。
 
 ## 最初の音を確認
 
@@ -35,7 +35,9 @@ Scoopは共通の公式インストーラーのハッシュを検証し、現在
 
 ## 更新・削除
 
-更新や削除の前にKlakkを終了してください。Scoopで導入したKlakkは、そのままScoopで管理してください。
+以下の更新・削除コマンドは、上記のKlakk公式バケットから導入した場合に限ります。導入元を確認するには、まず `scoop list klakk` を実行し、Source列が `klakk` であることを確認してください。次に `scoop bucket list` を実行し、`klakk` バケットの参照先が `https://github.com/levindong2026/klakk-downloads` であることを確認します。別の入手元が表示される場合、確認できない場合、または導入後にバケットを変更した場合は、更新や削除の前に[Klakkサポート](https://tryklakk.com/ja/support/)へご相談ください。
+
+公式バケットから導入したKlakkを更新・削除する前に、アプリを終了してください。
 
 Klakkを更新するには、まずScoopとバケットの情報を更新し、その後でKlakkを更新します。
 

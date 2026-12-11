@@ -12,7 +12,7 @@ The current Windows installer is **unsigned**. Scoop compares its SHA-256 with t
 
 ## Install using an existing Scoop installation
 
-Quit Klakk first. If you installed it manually or through another package manager, uninstall that copy through its existing method before switching. The manifest refuses a separately registered Klakk installation.
+Quit Klakk first. If you installed it through the official website, WinGet, or Chocolatey, use the original uninstall method before switching. If it came from another Scoop bucket or you are unsure where it came from, [contact Klakk Support](https://tryklakk.com/en/support/) before updating or removing it. The manifest refuses a separately registered Klakk installation.
 
 ```powershell
 scoop bucket add klakk https://github.com/levindong2026/klakk-downloads
@@ -23,7 +23,7 @@ Scoop downloads the official universal installer, checks its hash and runs it fo
 
 ## Purchases and updates in 1.4.4
 
-In [1.4.4](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4), an update-required purchase response provides a **Download Update** button to the official Windows page. For this Scoop-managed copy, follow the Scoop update steps below. New purchases still open Creem checkout through tryklakk.com and return to Klakk for activation. Existing Pancake and Creem licenses remain supported. A new Windows purchase supports up to three Windows devices.
+In [1.4.4](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4), an update-required purchase response provides a **Download Update** button to the official Windows page. If you installed from the Klakk-maintained bucket, follow the Scoop update steps below. New purchases still open Creem checkout through tryklakk.com and return to Klakk for activation. Existing Pancake and Creem licenses remain supported. A new Windows purchase supports up to three Windows devices.
 
 ## Hear the first sound
 
@@ -35,7 +35,9 @@ The website Windows edition has a **three-day trial beginning at first launch**.
 
 ## Update or remove
 
-Exit Klakk before updating or removing it. Continue to manage this copy through Scoop.
+These update and removal commands apply only to Klakk installed from the Klakk-maintained bucket above. To check an existing Scoop installation, run `scoop list klakk` and look for `klakk` in the Source column. Then run `scoop bucket list` and confirm that the `klakk` bucket points to `https://github.com/levindong2026/klakk-downloads`. If either check is unclear, the source differs, or you changed the bucket after installing, [contact Klakk Support](https://tryklakk.com/en/support/) before updating or removing the app.
+
+Exit Klakk before updating or removing the publisher-bucket installation.
 
 To update Klakk, refresh Scoop and its bucket definitions first, then update the app.
 
