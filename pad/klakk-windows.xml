@@ -28,7 +28,7 @@
     <Program_Install_Support>Install and Uninstall</Program_Install_Support>
     <Program_OS_Support>WinOther</Program_OS_Support>
     <Program_Target_Platform>Windows</Program_Target_Platform>
-    <Program_Language>English</Program_Language>
+    <Program_Language>English,Japanese,ChineseSimplified,French,German,Spanish,Portuguese,Russian,Korean,Hindi,Arabic</Program_Language>
     <File_Info>
       <File_Size_Bytes>116945602</File_Size_Bytes>
       <File_Size_K>114204.69</File_Size_K>
