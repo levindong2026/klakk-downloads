@@ -1,0 +1,30 @@
+name: Check Klakk display name in Windows package inventory
+on:
+  push:
+    branches: [codex/qa-openite-list-144]
+permissions: {}
+jobs:
+  inventory:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check official source and list installed package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cmd = Get-Command winget.exe -ErrorAction SilentlyContinue
+          if (!$cmd) {
+            Install-PSResource -Name Microsoft.WinGet.Client -Repository PSGallery -Scope CurrentUser -TrustRepository
+            Import-Module Microsoft.WinGet.Client
+            Repair-WinGetPackageManager -Version '1.29.380' -Force
+          }
+          $exe = if ($cmd) { $cmd.Source } else { Join-Path (Get-AppxPackage -Name Microsoft.DesktopAppInstaller | Select-Object -First 1).InstallLocation 'winget.exe' }
+          $info = & $exe show --id Klakk.Klakk -e --version 1.4.4 --source winget --disable-interactivity
+          if ($LASTEXITCODE -or ($info -join ' ') -notmatch '65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406') { throw 'Unexpected installer' }
+          & $exe install --id Klakk.Klakk -e --version 1.4.4 --source winget --scope user --silent --disable-interactivity
+          if ($LASTEXITCODE) { throw 'Install failed' }
+          if (Get-Process -Name Klakk -ErrorAction SilentlyContinue) { throw 'Unexpected process' }
+          $rows = & $exe list --name Klakk --source winget --disable-interactivity
+          $rows
+          if ($LASTEXITCODE -or ($rows -join ' ') -notmatch '1\.4\.4') { throw 'Missing 1.4.4' }
+          Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'Klakk*' | Select-Object DisplayName, DisplayVersion
