@@ -33,7 +33,7 @@ jobs:
         shell: pwsh
         run: |
           $cmd = Get-Command winget.exe -ErrorAction SilentlyContinue
-          $exe = if ($cmd) { $cmd.Source } else { Join-Path $env:LOCALAPPDATA 'Microsoft/WindowsApps/winget.exe' }
+          $exe = if ($cmd) { $cmd.Source } else { Join-Path (Get-AppxPackage -Name Microsoft.DesktopAppInstaller | Select-Object -First 1).InstallLocation 'winget.exe' }
           $result = & $exe show --id Klakk.Klakk -e --source winget --disable-interactivity
           $result
           if ($LASTEXITCODE -or ($result -join ' ') -notmatch 'Klakk\.Klakk' -or ($result -join ' ') -notmatch '1\.4\.4') { throw 'WinGet check failed' }
