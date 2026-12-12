@@ -4,6 +4,8 @@ Klakk開発者が管理する公式ダウンロードページです。普段の
 
 [English](README.md) · [公式サイト](https://tryklakk.com/ja/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads) · [14音色をクリック・タップで試聴](https://tryklakk.com/ja/keyboard-sounds/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads&utm_content=github_readme_sound_samples_ja#sound-preview-samples)
 
+**Klakk と Klack は別のアプリです。** Klack を購入しても、Klakk のライセンスは付与されません。[対応 OS・音色・料金の違いを確認する](https://tryklakk.com/ja/blog/klakk-vs-klack-keyboard-sound-apps/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads&utm_content=product_identity_ja)
+
 ## Klakk をダウンロード
 
 | OS | 動作環境 | 公式配布ファイル | GitHub ミラー |
