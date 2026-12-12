@@ -1,0 +1,39 @@
+name: Check optional CmdCrate entry
+on:
+  push:
+    branches: [codex/qa-cmdcrate-365eabc]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: levindong2026/CmdCrate
+          ref: 365eabcb76ecb70642716829d049a65fa89822c8
+          persist-credentials: false
+      - name: Reproduce upstream checksums
+        shell: pwsh
+        run: |
+          if ((Get-FileHash tools/Update-Checksums.ps1).Hash -ne '6d619b610fac318b2f49144439a3f8ccb2bf99c1b76eb1d7fcda7cecfac40e7f') { throw 'Script mismatch' }
+          ./tools/Update-Checksums.ps1
+          git diff --exit-code -- checksums.txt
+          if ($LASTEXITCODE) { throw 'Checksum mismatch' }
+      - name: Locate WinGet or restore Microsoft client
+        shell: pwsh
+        run: |
+          if (!(Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+            Install-PSResource -Name Microsoft.WinGet.Client -Repository PSGallery -Scope CurrentUser -TrustRepository
+            Import-Module Microsoft.WinGet.Client
+            Repair-WinGetPackageManager -Version '1.29.380' -Force
+          }
+      - name: Check exact public ID without installing Klakk
+        shell: pwsh
+        run: |
+          $cmd = Get-Command winget.exe -ErrorAction SilentlyContinue
+          $exe = if ($cmd) { $cmd.Source } else { Join-Path $env:LOCALAPPDATA 'Microsoft/WindowsApps/winget.exe' }
+          $result = & $exe show --id Klakk.Klakk -e --source winget --disable-interactivity
+          $result
+          if ($LASTEXITCODE -or ($result -join ' ') -notmatch 'Klakk\.Klakk' -or ($result -join ' ') -notmatch '1\.4\.4') { throw 'WinGet check failed' }
