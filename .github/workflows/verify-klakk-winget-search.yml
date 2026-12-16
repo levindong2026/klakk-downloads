@@ -1,0 +1,35 @@
+name: Check Klakk in WinGet search
+on:
+  push:
+    branches: [codex/verify-klakk-winget-search]
+    paths: [.github/workflows/verify-klakk-winget-search.yml]
+permissions: {}
+jobs:
+  search:
+    if: >-
+      github.repository == 'levindong2026/klakk-downloads' &&
+      !github.event.repository.private &&
+      github.ref == 'refs/heads/codex/verify-klakk-winget-search' &&
+      github.event.created && github.run_attempt == 1
+    runs-on: windows-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check the exact identifier in the Microsoft community catalog
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pkg = Get-AppxPackage -Name Microsoft.DesktopAppInstaller |
+            Where-Object { $_.PackageFamilyName -eq 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe' -and $_.Status -eq 'Ok' } |
+            Sort-Object Version -Descending | Select-Object -First 1
+          if (!$pkg) { throw 'Microsoft App Installer unavailable' }
+          $cli = Join-Path $pkg.InstallLocation 'winget.exe'
+          $source = & $cli source export winget --disable-interactivity | Out-String | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $source.Arg -cne 'https://cdn.winget.microsoft.com/cache' -or
+              $source.Identifier -cne 'Microsoft.Winget.Source_8wekyb3d8bbwe' -or 'Trusted' -cnotin $source.TrustLevel) {
+            throw 'Community source not verified'
+          }
+          $rows = & $cli search --id Klakk.Klakk --exact --source winget --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw 'Search failed' }
+          $matchesFound = @($rows | Where-Object { $_ -cmatch '(?:^|\s)Klakk\.Klakk\s+1\.4\.4(?:\s|$)' })
+          if ($matchesFound.Count -ne 1) { throw 'Expected one exact Klakk.Klakk 1.4.4 result' }
+          Write-Output $matchesFound[0]
