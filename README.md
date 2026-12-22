@@ -48,7 +48,7 @@ If the purchase service requires an update, Klakk 1.4.4 shows a **Download Updat
 
 To upgrade a manual Klakk 1.4.3 installation, quit Klakk and run the Windows 1.4.4 installer in the same location. The installer replaces the previous version in place. For a Scoop installation, quit Klakk and follow the [Scoop update steps](packaging/scoop/README.md#update-or-remove).
 
-If you already use WinGet, use the command below for a new Klakk installation. The WinGet community source uses the same unsigned Windows installer.
+If you already use WinGet, use the command below for a new Klakk installation. The WinGet community source uses the same unsigned Windows installer. [Check the WinGet installer URL and SHA-256 before installing 1.4.4](packaging/winget/README.md).
 
 ```powershell
 winget install --id Klakk.Klakk --exact --source winget

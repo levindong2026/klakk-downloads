@@ -52,7 +52,7 @@ OBSで録画する場合は、[キーボード音の再生・音声取り込み�
 
 Windows版のKlakk 1.4.3を手動でインストールした場合は、Klakkを終了し、1.4.4のインストーラーで既存のインストール先に上書きします。Scoopでインストールした場合は、Klakkを終了して[Scoopの更新手順](packaging/scoop/README.ja.md#更新削除)に従ってください。
 
-WinGet をお使いの方は、次のコマンドで Klakk を新規インストールできます。WinGet のコミュニティ ソースでは、上記と同じ未署名の Windows インストーラーを使用します。
+WinGet をお使いの方は、次のコマンドで Klakk を新規インストールできます。WinGet のコミュニティ ソースでは、上記と同じ未署名の Windows インストーラーを使用します。 [インストール前に WinGet の URL と SHA-256 を確認する](packaging/winget/README.md#日本語)。
 
 ```powershell
 winget install --id Klakk.Klakk --exact --source winget
