@@ -38,7 +38,7 @@ Want to understand the preview levels? Read the [original preview-file measureme
 ## Install on Windows
 
 1. Download `Klakk-1.4.4-Windows-Setup.exe`. One installer chooses the native ARM64 or x64 version automatically and includes its runtime.
-2. The current Windows installer is **unsigned**. Review any Windows security warning and decide whether you trust the download before running it. The checksums below let you compare the file with this release; they do not substitute for publisher signing.
+2. The Windows installer is **unsigned**. [Check your saved EXE against Windows 1.4.4](https://tryklakk.com/en/verify-installer/) before opening it. If the source is unfamiliar or the file does not match, **do not run it**. [Download a fresh copy from Klakk](https://tryklakk.com/en/windows/#website-windows) and check that copy. A matching checksum does not replace a publisher signature. Review any Windows warning before proceeding.
 3. Run the installer. If the final screen shows **Launch Klakk**, leave it selected and click **Finish**. If the app did not open, open **Klakk** from the Windows Start menu. If Klakk is already running and Settings is hidden, double-click the Klakk icon in the taskbar notification area. Check the hidden icons if you do not see it. In **General**, turn on **Enable Klakk**. In **Audio**, choose a sound pack, set a comfortable volume and select your **Output Device**. **System Default** uses the Windows default output.
 4. Use a physical keyboard to type a sentence in Notepad. If you hear nothing, check the Windows volume mixer and the trial or license status, then follow the setup guide below.
 
