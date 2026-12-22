@@ -60,7 +60,7 @@ Windows, the Mac website edition and the Mac App Store edition have separate lic
 
 ## Check an installer before running it
 
-Use the [official download links and SHA-256 checksums](../README.md#verify-the-download) for the same version and filename. Run the listed command in the folder where you saved the file, then compare its entire hash with the published value. Hexadecimal letter case does not change the value.
+For a saved 1.4.1 installer, choose the checksums that match your release, either [original 1.4.1](../README.md#earlier-141-checksums) or [revision 2026-10-11.1](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.1-r20261011.1). The [verification commands](../README.md#verify-with-powershell-or-terminal) use current filenames. Substitute the name of your saved file and compare the entire SHA-256 with the value for your file. For the later revision, open `SHA256SUMS.txt` under Assets.
 
 If the hash differs, stop and obtain the file again from the official release. A matching checksum confirms the file matches the published copy; it does not replace publisher signing. The current Windows installer is unsigned. The Mac DMG contains a Developer ID-signed, Apple-notarized app.
 
