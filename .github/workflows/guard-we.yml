@@ -1,0 +1,52 @@
+name: Test Klakk with null-safe upstream cleanup
+on:
+  push:
+    branches: [codex/qa-we-guard-144]
+permissions: {}
+jobs:
+  validate:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Pin upstream for isolated tests
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_TOKEN -or $env:GH_TOKEN) { throw "Unexpected token" }
+          git init catalog
+          cd catalog
+          git fetch -q --depth 1 https://github.com/aboycan/WindowsEssentials.git c414da9d92f13e1298cb73603e15002086da6dd3
+          git checkout -q --detach FETCH_HEAD
+          if ((git rev-parse HEAD) -ne 'c414da9d92f13e1298cb73603e15002086da6dd3') { throw 'Unexpected commit' }
+      - name: Export checked trial catalogue and isolate test teardown
+        working-directory: catalog
+        shell: pwsh
+        run: |
+          @'
+          import json,pathlib
+          p=pathlib.Path('SoftwareCatalog.json')
+          data=json.loads(p.read_bytes())
+          assert len(data['applications'])==69
+          data['applications'].append(json.loads(r"""{"id":"Klakk","name":"Klakk","category":"Media","description":"Play mechanical keyboard sounds while typing in Windows apps. Includes 14 sound packs.","license":"Proprietary shareware","licenseType":"Trial","publisher":"Klakk","homepage":"https://tryklakk.com/en/windows/","downloadSource":"https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe","downloadMethod":"Official Windows 1.4.4 installer (versioned URL)","distribution":"Offline","packageType":"exe","status":"Available","architectures":["x64","ARM64"],"archPreference":{},"forceArch":"","dependencies":[],"notes":"Unsigned installer. Three-day trial from first launch. One installer selects x64 or ARM64. Verify the SHA-256 at https://tryklakk.com/en/verify-installer/ before running.","aliases":[],"tags":["keyboard","typing","audio"],"resolver":"StaticUrl","resolverConfig":{"urls":{"x64":"https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe","ARM64":"https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe"},"extension":"exe"},"allowedHosts":["downloads.tryklakk.com"],"signature":{"required":false,"subjectPattern":""},"minSizeMB":100,"fileStem":"Klakk","install":{"type":"exe","silentArgs":"","requiresAdmin":false,"docsUrl":"https://tryklakk.com/en/windows/"},"sourceCheck":{"status":"RuntimeObserved","date":"2026-12-22","method":"Windows Server 2025 x64, pwsh 7.6.11, Klakk 1.4.4. Test-SourceUrls resolved, WindowsEssentials.bat downloaded, SHA-256 checked independently against the publisher. ARM64 not tested."}}"""))
+          p.write_bytes((json.dumps(data,indent=2,ensure_ascii=False)+'\n').encode())
+          p=pathlib.Path('Tests/WindowsEssentials.Tests.ps1')
+          s=p.read_bytes()
+          old=b'Remove-Item -LiteralPath $script:EventFile -Force -ErrorAction SilentlyContinue'
+          assert s.count(old)==1
+          p.write_bytes(s.replace(old,b'if ($script:EventFile) { '+old+b' }'))
+          '@ | python -
+          if ($LASTEXITCODE) { throw 'Fixture error' }
+          git diff -- Tests/WindowsEssentials.Tests.ps1
+          ./Tools/Export-CatalogCsv.ps1
+          if ((Get-FileHash SoftwareCatalog.json).Hash -ne '062d3bf0719052289c14f35d5600025958c5cdbe48df207011e1aafe53c6f2a5' -or (Get-FileHash SoftwareCatalog.csv).Hash -ne 'ff7b4768ccfcfb5b1d123653d12f19ec021d048dfdc94b3df990c8a9247dc2be') { throw 'Catalogue mismatch' }
+          ./Tests/Test-Catalog.ps1
+          if ($LASTEXITCODE) { throw 'Static check failed' }
+      - name: Run all original assertions with null-safe cleanup only
+        working-directory: catalog
+        shell: pwsh
+        run: |
+          . ./Download-WindowsEssentials.ps1
+          Set-StrictMode -Off
+          $ErrorActionPreference = 'Stop'
+          Import-Module Pester -MinimumVersion 5.0
+          $p = Invoke-Pester ./Tests/WindowsEssentials.Tests.ps1 -PassThru
+          if ($p.Result -ne 'Passed' -or $p.TotalCount -ne 67 -or $p.PassedCount -ne 67) { throw 'Pester failed' }
