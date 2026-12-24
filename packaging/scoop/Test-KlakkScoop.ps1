@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$packageVersion = '1.4.4'
-$legacyVersion = '1.4.3'
-$legacyDisplayVersion = '1.4.3'
-$legacyCommit = '4d3470527331d23d9df92a4c5dfd4c941bbafca5'
+$packageVersion = '1.4.5'
+$legacyVersion = '1.4.4'
+$legacyDisplayVersion = '1.4.4'
+$legacyCommit = '9c9606f2239a2848cf6d375ebd3e19713d249ca5'
 $native = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 if ($native -ne $env:EXPECTED_ARCHITECTURE) { throw "Unexpected runner: $native" }
 $schema = Join-Path $env:RUNNER_TEMP 'scoop-schema.json'
@@ -12,9 +12,9 @@ if (-not (Get-Content './bucket/klakk.json' -Raw | Test-Json -SchemaFile $schema
 $manifest = Get-Content './bucket/klakk.json' -Raw | ConvertFrom-Json
 if ($manifest.version -ne $packageVersion) { throw 'Candidate package revision mismatch' }
 $architectureKey = if ($native -eq 'Arm64') { 'arm64' } else { '64bit' }
-$expectedDownloadUrl = 'https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/Klakk-1.4.4-Windows-Setup.exe'
-$expectedDownloadSha256 = '65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406'
-$expectedDownloadBytes = 116945602
+$expectedDownloadUrl = 'https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/Klakk-1.4.5-Windows-Setup.exe'
+$expectedDownloadSha256 = 'b4ddf75d0c8484e31833a96cf6d7986104b069340a5fb46ed017fb644c515714'
+$expectedDownloadBytes = 117065823
 if ($manifest.architecture.$architectureKey.url -ne $expectedDownloadUrl -or
     $manifest.architecture.$architectureKey.hash -ne $expectedDownloadSha256) {
     throw 'Scoop did not select the verified universal release asset'
@@ -59,9 +59,9 @@ Write-Host "Actual Scoop core commit: $scoopCommit"
 if ((Compare-Version $legacyVersion $packageVersion) -ne 1 -or
     (Compare-Version $packageVersion $legacyVersion) -ne -1 -or
     (Compare-Version $packageVersion $packageVersion) -ne 0 -or
-    (Compare-Version $packageVersion '1.4.5') -ne 1 -or
+    (Compare-Version $packageVersion '1.4.6') -ne 1 -or
     (Compare-Version '1.4.1' $legacyVersion) -ne 1) { throw 'Actual Scoop version ordering failed' }
-Write-Host "Actual Scoop version ordering passed: $legacyVersion < $packageVersion < 1.4.5."
+Write-Host "Actual Scoop version ordering passed: $legacyVersion < $packageVersion < 1.4.6."
 Write-Host "Candidate commit: $candidate"
 $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{398236E7-8E2E-4998-934F-5E54AFA110E1}_is1'
 if (Test-Path $key) { throw 'QA runner already has Klakk; refusing to touch it' }

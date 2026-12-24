@@ -1,10 +1,10 @@
 # Install Klakk with Scoop on Windows
 
-This is a **Klakk-maintained custom Scoop bucket**, separate from Scoop’s main and Extras catalogs. It installs the official Windows app version **1.4.4** on supported Windows 10 and 11 PCs with native x64 or ARM64. 32-bit Windows and Scoop global installation are unsupported.
+This is a **Klakk-maintained custom Scoop bucket**, separate from Scoop’s main and Extras catalogs. It installs the official Windows app version **1.4.5** on supported Windows 10 and 11 PCs with native x64 or ARM64. 32-bit Windows and Scoop global installation are unsupported.
 
 The installer includes .NET 10. On Windows 10 or 11, [check .NET 10 support for your edition and version](https://learn.microsoft.com/en-us/dotnet/core/install/windows#supported-versions) before installing. The installer cannot install Klakk in [Windows S mode](https://support.microsoft.com/en-us/windows/experience/platform-variants/switching-out-of-s-mode-in-windows).
 
-Both architectures use the same **116.9 MB** [official installer](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4). Setup selects the native build for your PC. The previous architecture-specific 1.4.1 packages remain available in their original release.
+Both architectures use the same **117.1 MB** [official installer](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.5). Setup selects the native build for your PC. The previous architecture-specific 1.4.1 packages remain available in their original release.
 
 Find this bucket in [Scoop’s public app search](https://scoop.sh/#/apps?q=Klakk&o=false), with **All buckets** selected. To install, add the publisher bucket using the commands below.
 
@@ -21,9 +21,9 @@ scoop install klakk/klakk
 
 Scoop downloads the official universal installer, checks its hash and runs it for the current Windows account inside Scoop’s version directory. The manifest rejects an architecture override that does not match the native Windows architecture. This is an installer-managed app, with a Windows uninstall registration, rather than a portable archive. Open **Klakk (Scoop)** in the Start menu; the app is not opened automatically during installation.
 
-## Purchases and updates in 1.4.4
+## Purchases and updates in 1.4.5
 
-In [1.4.4](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4), an update-required purchase response provides a **Download Update** button to the official Windows page. If you installed from the Klakk-maintained bucket, follow the Scoop update steps below. New purchases still open Creem checkout through tryklakk.com and return to Klakk for activation. Existing Pancake and Creem licenses remain supported. A new Windows purchase supports up to three Windows devices.
+In [1.4.5](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.5), an update-required purchase response provides a **Download Update** button to the official Windows page. If you installed from the Klakk-maintained bucket, follow the Scoop update steps below. New purchases still open Creem checkout through tryklakk.com and return to Klakk for activation. Existing Pancake and Creem licenses remain supported. A new Windows purchase supports up to three Windows devices.
 
 ## Hear the first sound
 

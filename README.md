@@ -12,10 +12,10 @@ This identity note is maintained by Levin, Klakk's developer, with AI assistance
 
 | Platform | Requirements | Official file | GitHub mirror |
 | --- | --- | --- | --- |
-| Windows 1.4.4 | Windows 10 or 11, native x64 or ARM64. Includes .NET 10. On Windows 10 or 11, [check .NET 10 support for your edition and version](https://learn.microsoft.com/en-us/dotnet/core/install/windows#supported-versions). The installer cannot install Klakk in [Windows S mode](https://support.microsoft.com/en-us/windows/experience/platform-variants/switching-out-of-s-mode-in-windows). | [Windows Setup](https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe) · 116.9 MB | [Windows Setup](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/Klakk-1.4.4-Windows-Setup.exe) |
-| Mac 1.4.4 (build 26) | macOS 14 or later, Apple silicon or Intel | [Mac DMG](https://tryklakk.com/download/klakk.dmg) · 38.9 MB | [Mac DMG](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/Klakk-1.4.4-26.dmg) |
+| Windows 1.4.5 | Windows 10 or 11, native x64 or ARM64. Includes .NET 10. On Windows 10 or 11, [check .NET 10 support for your edition and version](https://learn.microsoft.com/en-us/dotnet/core/install/windows#supported-versions). The installer cannot install Klakk in [Windows S mode](https://support.microsoft.com/en-us/windows/experience/platform-variants/switching-out-of-s-mode-in-windows). | [Windows Setup](https://downloads.tryklakk.com/Klakk-1.4.5-Windows-Setup.exe) · 117.1 MB | [Windows Setup](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/Klakk-1.4.5-Windows-Setup.exe) |
+| Mac 1.4.5 (build 27) | macOS 14 or later, Apple silicon or Intel | [Mac DMG](https://tryklakk.com/download/klakk.dmg) · 38.9 MB | [Mac DMG](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/Klakk-1.4.5-27.dmg) |
 
-[Windows 1.4.4 release notes](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4) · [Windows 1.4.4 checksums](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/SHA256SUMS.txt) · [Mac 1.4.4 file verification](https://tryklakk.com/en/verify-installer/) · [Archived Mac 1.4.3 release and files](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.3) · [Website download guide](https://tryklakk.com/en/download/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads)
+[Windows 1.4.5 release notes](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.5) · [Windows 1.4.5 checksums](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/SHA256SUMS.txt) · [Mac 1.4.5 file verification](https://tryklakk.com/en/verify-installer/) · [Archived Mac 1.4.3 release and files](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.3) · [Website download guide](https://tryklakk.com/en/download/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads)
 
 The full-featured trial lasts **3 days from first launch**. The Mac and Windows website editions are separate one-time purchases at **US$6.99 each, plus applicable tax**. New website-edition purchases use Creem checkout in the app. Existing Pancake and Creem licenses remain supported. Each new Creem license covers up to **3 devices on the same platform**. The Mac App Store edition uses Apple's purchase flow and has a separate license.
 
@@ -37,18 +37,18 @@ Want to understand the preview levels? Read the [original preview-file measureme
 
 ## Install on Windows
 
-1. Download `Klakk-1.4.4-Windows-Setup.exe`. One installer chooses the native ARM64 or x64 version automatically and includes its runtime.
-2. The Windows installer is **unsigned**. [Check your saved EXE against Windows 1.4.4](https://tryklakk.com/en/verify-installer/) before opening it. If the source is unfamiliar or the file does not match, **do not run it**. [Download a fresh copy from Klakk](https://tryklakk.com/en/windows/#website-windows) and check that copy. A matching checksum does not replace a publisher signature. Review any Windows warning before proceeding.
+1. Download `Klakk-1.4.5-Windows-Setup.exe`. One installer chooses the native ARM64 or x64 version automatically and includes its runtime.
+2. The Windows installer is **unsigned**. [Check your saved EXE against Windows 1.4.5](https://tryklakk.com/en/verify-installer/) before opening it. If the source is unfamiliar or the file does not match, **do not run it**. [Download a fresh copy from Klakk](https://tryklakk.com/en/windows/#website-windows) and check that copy. A matching checksum does not replace a publisher signature. Review any Windows warning before proceeding.
 3. Run the installer. If the final screen shows **Launch Klakk**, leave it selected and click **Finish**. If the app did not open, open **Klakk** from the Windows Start menu. If Klakk is already running and Settings is hidden, double-click the Klakk icon in the taskbar notification area. Check the hidden icons if you do not see it. In **General**, turn on **Enable Klakk**. In **Audio**, choose a sound pack, set a comfortable volume and select your **Output Device**. **System Default** uses the Windows default output.
 4. Use a physical keyboard to type a sentence in Notepad. If you hear nothing, check the Windows volume mixer and the trial or license status, then follow the setup guide below.
 
 [Windows setup and troubleshooting](https://tryklakk.com/en/blog/windows-keyboard-sounds-arm64-x64-setup/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads).
 
-If the purchase service requires an update, Klakk 1.4.4 shows a **Download Update** button that opens the official Windows download page. Existing Pancake and Creem licenses remain supported.
+If the purchase service requires an update, Klakk 1.4.5 shows a **Download Update** button that opens the official Windows download page. Existing Pancake and Creem licenses remain supported.
 
-To upgrade a manual Klakk 1.4.3 installation, quit Klakk and run the Windows 1.4.4 installer in the same location. The installer replaces the previous version in place. For a Scoop installation, quit Klakk and follow the [Scoop update steps](packaging/scoop/README.md#update-or-remove).
+To upgrade a manual Klakk 1.4.4 installation, quit Klakk and run the Windows 1.4.5 installer in the same location. The installer replaces the previous version in place. For a Scoop installation, quit Klakk and follow the [Scoop update steps](packaging/scoop/README.md#update-or-remove).
 
-If you already use WinGet, use the command below for a new Klakk installation. The WinGet community source uses the same unsigned Windows installer. [Check the WinGet installer URL and SHA-256 before installing 1.4.4](packaging/winget/README.md).
+If you already use WinGet, use the command below for a new Klakk installation. The WinGet community source uses the same unsigned Windows installer. [Check the WinGet installer URL and SHA-256 before installing 1.4.5](packaging/winget/README.md).
 
 ```powershell
 winget install --id Klakk.Klakk --exact --source winget
@@ -56,18 +56,18 @@ winget install --id Klakk.Klakk --exact --source winget
 
 After WinGet finishes, open **Klakk** from the Windows Start menu when you’re ready to try it. Follow the [first-sound steps](https://tryklakk.com/en/blog/windows-keyboard-sounds-arm64-x64-setup/#set-up-your-first-typing-sound).
 
-Already use Scoop? The [Klakk-maintained Windows bucket](packaging/scoop/README.md) currently installs website version 1.4.4 from that version's universal installer. [Package checks for 1.4.4](https://github.com/levindong2026/klakk-downloads/actions/runs/45019558379) passed on native x64 and ARM64 Windows. This custom source is separate from Scoop’s main and Extras catalogs.
+Already use Scoop? The [Klakk-maintained Windows bucket](packaging/scoop/README.md) currently installs website version 1.4.5 from that version's universal installer. [Earlier package checks for 1.4.4](https://github.com/levindong2026/klakk-downloads/actions/runs/45019558379) passed on native x64 and ARM64 Windows. This custom source is separate from Scoop’s main and Extras catalogs.
 
 ## Install on Mac
 
-1. [Download the official Mac DMG](https://tryklakk.com/download/klakk.dmg) and open `Klakk-1.4.4-26.dmg`.
+1. [Download the official Mac DMG](https://tryklakk.com/download/klakk.dmg) and open `Klakk-1.4.5-27.dmg`.
 2. Drag Klakk into Applications, then open the copy in Applications.
 3. Follow Klakk's prompt to enable **System Settings → Privacy & Security → Input Monitoring**. Quit and reopen Klakk if macOS requests it.
 4. Click the Klakk icon in the menu bar and make sure **Enable Klakk** is on. In **Settings... → Audio**, choose a sound pack and adjust its volume, then type in your usual writing app.
 
 If you chose **Later** at first launch and Input Monitoring is still off, click the Klakk icon in the menu bar, choose **⚠️ Grant Input Monitoring Permission**, then click **Open Settings**. Allow Klakk in **Input Monitoring**. Quit and reopen Klakk if macOS asks you to.
 
-The current DMG contains Klakk 1.4.4, build 26. The app and disk image are signed with Developer ID and notarized by Apple. Input Monitoring lets the app react to keyboard events while you type in other apps. Read the [Mac privacy policy](https://tryklakk.com/en/privacy/) before granting access.
+The current DMG contains Klakk 1.4.5, build 27. The app and disk image are signed with Developer ID and notarized by Apple. Input Monitoring lets the app react to keyboard events while you type in other apps. Read the [Mac privacy policy](https://tryklakk.com/en/privacy/) before granting access.
 
 [Mac installation and troubleshooting](https://tryklakk.com/en/blog/mac-direct-download-install-guide/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads).
 
@@ -93,12 +93,12 @@ Check the saved file against the row for the installer you chose. Compare its by
 
 To check a saved Mac DMG or Windows EXE without opening it, use the [browser file checker](https://tryklakk.com/en/verify-installer/). The browser reads the file on your device. For an archived Mac file, use the commands below and substitute its filename.
 
-The [Windows 1.4.1 verification checklist](docs/windows-download-verification.md) is an older reference. Use the current file rows and commands below for Windows 1.4.4 and Mac 1.4.4.
+The [Windows 1.4.1 verification checklist](docs/windows-download-verification.md) is an older reference. Use the current file rows and commands below for Windows 1.4.5 and Mac 1.4.5.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `Klakk-1.4.4-Windows-Setup.exe` | 116945602 | `65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406` |
-| `Klakk-1.4.4-26.dmg` | 38885808 | `8dc69ccda0687967c93f9ed05ea4fe39db3b4f303308598cdecf9ea0da5d6729` |
+| `Klakk-1.4.5-Windows-Setup.exe` | 117065823 | `b4ddf75d0c8484e31833a96cf6d7986104b069340a5fb46ed017fb644c515714` |
+| `Klakk-1.4.5-27.dmg` | 38874762 | `9575a1da2ea210e49ec1b6e67c2468812d37440575f3e14e41991431042b38e6` |
 
 ### Archived Mac 1.4.3 (build 25)
 
@@ -116,8 +116,8 @@ On Windows, use PowerShell:
 Open it in the folder where you saved the installer. These commands read the file and print its byte count and hash; they do not run the installer.
 
 ```powershell
-(Get-Item -LiteralPath '.\Klakk-1.4.4-Windows-Setup.exe').Length
-Get-FileHash -LiteralPath '.\Klakk-1.4.4-Windows-Setup.exe' -Algorithm SHA256 | Format-List Algorithm,Hash
+(Get-Item -LiteralPath '.\Klakk-1.4.5-Windows-Setup.exe').Length
+Get-FileHash -LiteralPath '.\Klakk-1.4.5-Windows-Setup.exe' -Algorithm SHA256 | Format-List Algorithm,Hash
 ```
 
 The first command prints the byte count. The second prints the complete hash. If your browser renamed the installer, use the filename it saved and compare the result with the matching row above. Renaming a file does not change its hash. If either value differs, get a fresh copy from the [official Windows download](https://tryklakk.com/en/windows/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads&utm_content=readme_windows_checksum_recovery#website-windows) before opening the file.
@@ -127,8 +127,8 @@ On Mac, use Terminal:
 Run these commands in the folder where you saved the DMG. For an archived Mac DMG or ZIP, substitute its filename and compare against the archive row.
 
 ```sh
-stat -f '%z' 'Klakk-1.4.4-26.dmg'
-shasum -a 256 'Klakk-1.4.4-26.dmg'
+stat -f '%z' 'Klakk-1.4.5-27.dmg'
+shasum -a 256 'Klakk-1.4.5-27.dmg'
 ```
 
 The first Mac command prints the byte count. The second prints the SHA-256 and filename. Compare the byte count and the entire hash with the matching row in the table. Uppercase and lowercase hexadecimal letters represent the same hash. If it differs, get a fresh copy from the [official Mac download](https://tryklakk.com/download/klakk.dmg) or the matching archival release before opening it. A matching checksum does not replace publisher signing. See Microsoft's [Get-FileHash documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-5.1). These verification instructions are maintained by Levin, the Klakk developer, with AI-assisted writing.
@@ -139,7 +139,7 @@ The first Mac command prints the byte count. The second prints the SHA-256 and f
 
 This repository contains public download documentation, candidate package manifests and installer validation workflows. The application source remains private. GitHub's automatically generated “Source code” ZIP and tar.gz files contain repository files, not an installable app. For a new Mac installation, use the [official Mac DMG](https://tryklakk.com/download/klakk.dmg). For Windows, choose the named `.exe` above. The older Mac `.dmg` and `.zip` files remain in their release archives. Klakk remains subject to its product terms; publishing installers here does not grant an open-source license.
 
-The WinGet community repository lists [Klakk 1.4.4](https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/Klakk/Klakk/1.4.4) after [the November 17 update](https://github.com/microsoft/winget-pkgs/pull/481998). The [Chocolatey 1.4.4 package](https://community.chocolatey.org/packages/klakk/1.4.4) was approved on November 19, 2026. The Klakk-maintained Scoop bucket also installs 1.4.4. The direct download above provides the official Windows installer.
+The WinGet community repository lists [Klakk 1.4.5](https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/Klakk/Klakk/1.4.5). The [Chocolatey 1.4.4 package](https://community.chocolatey.org/packages/klakk/1.4.4) was approved on November 19, 2026. The Klakk-maintained Scoop bucket installs 1.4.5. The direct download above provides the official Windows installer.
 
 ## Download Klakk 1.4.1
 

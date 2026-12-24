@@ -10,10 +10,10 @@ Klakk開発者が管理する公式ダウンロードページです。普段の
 
 | OS | 動作環境 | 公式配布ファイル | GitHub ミラー |
 | --- | --- | --- | --- |
-| Windows 1.4.4 | Windows 10 / 11、ネイティブ x64 または ARM64。.NET 10 を同梱。Windows 10 / 11 のいずれも、[お使いのエディションとバージョンが .NET 10 のサポート対象か確認](https://learn.microsoft.com/ja-jp/dotnet/core/install/windows#supported-versions)してください。 [Windows の S モード](https://support.microsoft.com/ja-jp/windows/experience/platform-variants/switching-out-of-s-mode-in-windows) では、このインストーラーで Klakk をインストールできません。 | [Windows インストーラー](https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe) · 116.9 MB | [Windows インストーラー](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/Klakk-1.4.4-Windows-Setup.exe) |
-| Mac 1.4.4（ビルド 26） | macOS 14 以降、Apple シリコンまたは Intel Mac | [Mac DMG](https://tryklakk.com/download/klakk.dmg) · 38.9 MB | [Mac DMG](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/Klakk-1.4.4-26.dmg) |
+| Windows 1.4.5 | Windows 10 / 11、ネイティブ x64 または ARM64。.NET 10 を同梱。Windows 10 / 11 のいずれも、[お使いのエディションとバージョンが .NET 10 のサポート対象か確認](https://learn.microsoft.com/ja-jp/dotnet/core/install/windows#supported-versions)してください。 [Windows の S モード](https://support.microsoft.com/ja-jp/windows/experience/platform-variants/switching-out-of-s-mode-in-windows) では、このインストーラーで Klakk をインストールできません。 | [Windows インストーラー](https://downloads.tryklakk.com/Klakk-1.4.5-Windows-Setup.exe) · 117.1 MB | [Windows インストーラー](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/Klakk-1.4.5-Windows-Setup.exe) |
+| Mac 1.4.5（ビルド 27） | macOS 14 以降、Apple シリコンまたは Intel Mac | [Mac DMG](https://tryklakk.com/download/klakk.dmg) · 38.9 MB | [Mac DMG](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/Klakk-1.4.5-27.dmg) |
 
-[Windows 1.4.4のリリース情報](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4) · [Windows 1.4.4のチェックサム](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/SHA256SUMS.txt) · [Mac 1.4.4のファイル照合](https://tryklakk.com/ja/verify-installer/) · [旧版Mac 1.4.3のリリースと配布ファイル](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.3) · [公式サイトのダウンロード案内](https://tryklakk.com/ja/download/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads)
+[Windows 1.4.5のリリース情報](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.5) · [Windows 1.4.5のチェックサム](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/SHA256SUMS.txt) · [Mac 1.4.5のファイル照合](https://tryklakk.com/ja/verify-installer/) · [旧版Mac 1.4.3のリリースと配布ファイル](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.3) · [公式サイトのダウンロード案内](https://tryklakk.com/ja/download/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads)
 
 初回起動から **3 日間**、全機能を無料で試せます。Mac 公式サイト版と Windows 版は別売りで、どちらも **US$6.99 の買い切り（適用される税は別途）**です。公式サイト版はアプリから Creem で購入できます。既存の Pancake・Creem ライセンスも引き続き利用できます。Creem で新しく購入したライセンス 1 件につき、**同じ OS の端末を最大 3 台**まで使えます。Mac App Store 版は Apple の購入手続きを利用し、ライセンスは別です。
 
@@ -41,16 +41,16 @@ OBSで録画する場合は、[キーボード音の再生・音声取り込み�
 
 ## Windowsでのインストール
 
-1. `Klakk-1.4.4-Windows-Setup.exe`をダウンロードします。1つのインストーラーがARM64またはx64を自動で選び、必要なランタイムも含みます。
-2. Windows 版のインストーラーは**未署名**です。開く前に[保存した EXE を Windows 1.4.4 と照合](https://tryklakk.com/ja/verify-installer/)してください。入手元が不明な場合や照合結果が一致しない場合は、**そのファイルを実行しないでください**。[Klakk 公式サイトからダウンロードし直し](https://tryklakk.com/ja/windows/#website-windows)、新しいファイルを照合してください。チェックサムの一致は発行者の署名の代わりにはなりません。Windows の警告も確認してから次に進んでください。
+1. `Klakk-1.4.5-Windows-Setup.exe`をダウンロードします。1つのインストーラーがARM64またはx64を自動で選び、必要なランタイムも含みます。
+2. Windows 版のインストーラーは**未署名**です。開く前に[保存した EXE を Windows 1.4.5 と照合](https://tryklakk.com/ja/verify-installer/)してください。入手元が不明な場合や照合結果が一致しない場合は、**そのファイルを実行しないでください**。[Klakk 公式サイトからダウンロードし直し](https://tryklakk.com/ja/windows/#website-windows)、新しいファイルを照合してください。チェックサムの一致は発行者の署名の代わりにはなりません。Windows の警告も確認してから次に進んでください。
 3. インストーラーを実行します。最後の画面に **Launch Klakk** が表示されたら、チェックを入れたまま **Finish** をクリックします。起動しなかった場合は、Windows のスタート メニューから **Klakk** を開きます。Klakk がすでに動作していて設定画面が表示されない場合は、タスクバーの通知領域にある Klakk アイコンをダブルクリックします。見つからないときは、通知領域の隠れているアイコンを確認してください。「一般」で「Klakkを有効にする」をオンにし、「オーディオ」で音源、音量、「出力デバイス」を選びます。「システムデフォルト」はWindowsの既定の出力を使います。
 4. 物理キーボードを使ってメモ帳に短い文を入力します。音が出ない場合は、Windows の音量ミキサーと試用・ライセンス状態を確認し、下のセットアップガイドを参照してください。
 
 [Windows版のセットアップガイド](https://tryklakk.com/ja/blog/windows-keyboard-sounds-arm64-x64-setup/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads)
 
-購入の続行に更新が必要な場合、Klakk 1.4.4に表示される更新用ダウンロードのボタンから、公式Windowsページに進めます。既存のPancake・Creemライセンスは引き続き利用できます。
+購入の続行に更新が必要な場合、Klakk 1.4.5に表示される更新用ダウンロードのボタンから、公式Windowsページに進めます。既存のPancake・Creemライセンスは引き続き利用できます。
 
-Windows版のKlakk 1.4.3を手動でインストールした場合は、Klakkを終了し、1.4.4のインストーラーで既存のインストール先に上書きします。Scoopでインストールした場合は、Klakkを終了して[Scoopの更新手順](packaging/scoop/README.ja.md#更新削除)に従ってください。
+Windows版のKlakk 1.4.4を手動でインストールした場合は、Klakkを終了し、1.4.5のインストーラーで既存のインストール先に上書きします。Scoopでインストールした場合は、Klakkを終了して[Scoopの更新手順](packaging/scoop/README.ja.md#更新削除)に従ってください。
 
 WinGet をお使いの方は、次のコマンドで Klakk を新規インストールできます。WinGet のコミュニティ ソースでは、上記と同じ未署名の Windows インストーラーを使用します。 [インストール前に WinGet の URL と SHA-256 を確認する](packaging/winget/README.md#日本語)。
 
@@ -60,22 +60,22 @@ winget install --id Klakk.Klakk --exact --source winget
 
 WinGet でのインストールが完了したら、試すときに Windows のスタート メニューから **Klakk** を開き、[最初の打鍵音を鳴らす手順](https://tryklakk.com/ja/blog/windows-keyboard-sounds-arm64-x64-setup/#%E6%9C%80%E5%88%9D%E3%81%AE%E6%89%93%E9%8D%B5%E9%9F%B3%E3%82%92%E9%B3%B4%E3%82%89%E3%81%99)に進んでください。
 
-Scoopをすでに利用している場合は、[Klakk開発者が管理するWindowsバケット](packaging/scoop/README.ja.md)から、1.4.4の共通インストーラーで同版を導入できます。[1.4.4 のパッケージ検証](https://github.com/levindong2026/klakk-downloads/actions/runs/45019558379)はネイティブ x64・ARM64 の両方で通過しました。Scoopのmain・Extras公式カタログへの収録とは別の独自配布元です。
+Scoopをすでに利用している場合は、[Klakk開発者が管理するWindowsバケット](packaging/scoop/README.ja.md)から、1.4.5の共通インストーラーで同版を導入できます。[旧版 1.4.4 のパッケージ検証](https://github.com/levindong2026/klakk-downloads/actions/runs/45019558379)はネイティブ x64・ARM64 の両方で通過しました。Scoopのmain・Extras公式カタログへの収録とは別の独自配布元です。
 
 ## Macでのインストール
 
-1. [公式サイトからMac用DMGをダウンロード](https://tryklakk.com/download/klakk.dmg)し、`Klakk-1.4.4-26.dmg`を開きます。
+1. [公式サイトからMac用DMGをダウンロード](https://tryklakk.com/download/klakk.dmg)し、`Klakk-1.4.5-27.dmg`を開きます。
 2. Klakkを「アプリケーション」にドラッグし、そこにコピーしたアプリを開きます。
 3. Klakkの案内に従い、「システム設定 → プライバシーとセキュリティ → 入力監視」でKlakkを許可します。macOSが求めた場合はアプリを終了して開き直します。
 4. メニューバーのKlakkアイコンをクリックし、「Klakkを有効にする」がオンか確認します。「設定...」から「オーディオ」を開き、サウンドパックを選んで音量を調整し、普段使うアプリで入力します。
 
 初回起動時の案内で **Later** を選び、まだ入力監視を許可していない場合は、メニューバーの Klakk アイコンから **⚠️ Grant Input Monitoring Permission** を選びます。案内が表示されたら **Open Settings** を押し、「入力監視」で Klakk を許可します。macOS に求められた場合は、Klakk を終了して開き直してください。
 
-現在のDMGにはKlakk 1.4.4（ビルド 26）が入っています。アプリとDMGはDeveloper IDで署名され、Appleの公証を受けています。入力監視は、ほかのアプリでのキー入力に合わせて音を再生するために使います。権限を許可する前に[Mac版のプライバシーポリシー](https://tryklakk.com/ja/privacy/)をご確認ください。
+現在のDMGにはKlakk 1.4.5（ビルド 27）が入っています。アプリとDMGはDeveloper IDで署名され、Appleの公証を受けています。入力監視は、ほかのアプリでのキー入力に合わせて音を再生するために使います。権限を許可する前に[Mac版のプライバシーポリシー](https://tryklakk.com/ja/privacy/)をご確認ください。
 
 [Mac版のインストールガイド](https://tryklakk.com/ja/blog/mac-direct-download-install-guide/?utm_source=github&utm_medium=referral&utm_campaign=official_downloads)
 
-すでに Homebrew を利用している場合は、[Klakk 開発者の tap](https://github.com/levindong2026/homebrew-klakk)から Mac 公式サイト版を導入できます。[現行 1.4.4（ビルド 26）の検証](https://github.com/levindong2026/homebrew-klakk/actions/runs/45142049391)では、GitHub の Apple シリコン（macOS 26）と Intel（macOS 15）の両環境で、新規インストールとアンインストールを確認しました。アプリの起動は検証の範囲外です。[Homebrew の Mac 動作環境](https://docs.brew.sh/Installation#macos-requirements)では、現在 Apple シリコン搭載の macOS 15 以降がサポート対象です。Klakk が動作する Mac のうち、macOS 14 や Intel Mac は Homebrew の [Tier 3](https://docs.brew.sh/Support-Tiers#tier-3) に当たります。Homebrew が使えない場合は、[公式 DMG](https://tryklakk.com/download/klakk.dmg)を利用できます。[旧版 1.4.3（ビルド 25）](https://github.com/levindong2026/homebrew-klakk/actions/runs/45024474779)と[旧版 1.4.2](https://github.com/levindong2026/homebrew-klakk/actions/runs/42089541789)の検証記録も参照できます。この tap は開発者が管理しており、Homebrew の公式 cask カタログとは別です。
+すでに Homebrew を利用している場合は、[Klakk 開発者の tap](https://github.com/levindong2026/homebrew-klakk)から Mac 公式サイト版を導入できます。[1.4.4（ビルド 26）の検証](https://github.com/levindong2026/homebrew-klakk/actions/runs/45142049391)では、GitHub の Apple シリコン（macOS 26）と Intel（macOS 15）の両環境で、新規インストールとアンインストールを確認しました。アプリの起動は検証の範囲外です。[Homebrew の Mac 動作環境](https://docs.brew.sh/Installation#macos-requirements)では、現在 Apple シリコン搭載の macOS 15 以降がサポート対象です。Klakk が動作する Mac のうち、macOS 14 や Intel Mac は Homebrew の [Tier 3](https://docs.brew.sh/Support-Tiers#tier-3) に当たります。Homebrew が使えない場合は、[公式 DMG](https://tryklakk.com/download/klakk.dmg)を利用できます。[旧版 1.4.3（ビルド 25）](https://github.com/levindong2026/homebrew-klakk/actions/runs/45024474779)と[旧版 1.4.2](https://github.com/levindong2026/homebrew-klakk/actions/runs/42089541789)の検証記録も参照できます。この tap は開発者が管理しており、Homebrew の公式 cask カタログとは別です。
 
 ## 14種類のサウンドパック
 
@@ -89,12 +89,12 @@ Scoopをすでに利用している場合は、[Klakk開発者が管理するWin
 
 保存した Mac の DMG や Windows の EXE は、開く前に[ブラウザーで照合](https://tryklakk.com/ja/verify-installer/)できます。ファイルは端末内で読み込みます。旧版のMac用DMGとZIPは、下のコマンドのファイル名を置き換えて照合できます。
 
-### 現在の公式ファイル：Windows 1.4.4／Mac 1.4.4
+### 現在の公式ファイル：Windows 1.4.5／Mac 1.4.5
 
 | ファイル | バイト数 | SHA-256 |
 | --- | ---: | --- |
-| `Klakk-1.4.4-Windows-Setup.exe` | 116945602 | `65413b1048ff189186cfc683ed00feb6bc7e39f711930bb24e5a0a1eff54e406` |
-| `Klakk-1.4.4-26.dmg` | 38885808 | `8dc69ccda0687967c93f9ed05ea4fe39db3b4f303308598cdecf9ea0da5d6729` |
+| `Klakk-1.4.5-Windows-Setup.exe` | 117065823 | `b4ddf75d0c8484e31833a96cf6d7986104b069340a5fb46ed017fb644c515714` |
+| `Klakk-1.4.5-27.dmg` | 38874762 | `9575a1da2ea210e49ec1b6e67c2468812d37440575f3e14e41991431042b38e6` |
 
 ### 旧版Mac 1.4.3（ビルド 25）
 
@@ -110,8 +110,8 @@ Scoopをすでに利用している場合は、[Klakk開発者が管理するWin
 保存先のフォルダーでPowerShellを開き、次のコマンドを使います。どちらもファイルを読み取るだけで、インストーラーは実行しません。
 
 ```powershell
-(Get-Item -LiteralPath '.\Klakk-1.4.4-Windows-Setup.exe').Length
-Get-FileHash -LiteralPath '.\Klakk-1.4.4-Windows-Setup.exe' -Algorithm SHA256 | Format-List Algorithm,Hash
+(Get-Item -LiteralPath '.\Klakk-1.4.5-Windows-Setup.exe').Length
+Get-FileHash -LiteralPath '.\Klakk-1.4.5-Windows-Setup.exe' -Algorithm SHA256 | Format-List Algorithm,Hash
 ```
 
 1行目にバイト数、2行目にアルゴリズムとSHA-256の全桁が表示されます。ブラウザがファイル名を変更した場合は、2 か所のファイル名を実際に保存した名前に置き換え、表の該当行と比べてください。ファイル名を変えても、内容が同じならハッシュ値は変わりません。
@@ -121,19 +121,19 @@ Get-FileHash -LiteralPath '.\Klakk-1.4.4-Windows-Setup.exe' -Algorithm SHA256 | 
 DMG を保存したフォルダーで実行します。旧版のMac用DMGやZIPを確認する場合は、保存したファイル名に置き換え、旧版の表の該当行と比べてください。
 
 ```sh
-stat -f '%z' 'Klakk-1.4.4-26.dmg'
-shasum -a 256 'Klakk-1.4.4-26.dmg'
+stat -f '%z' 'Klakk-1.4.5-27.dmg'
+shasum -a 256 'Klakk-1.4.5-27.dmg'
 ```
 
-1行目にバイト数、2行目にSHA-256とファイル名が表示されます。ハッシュの英字は大文字・小文字を区別せず、全桁を照合します。バイト数またはSHA-256が一致しないときは、開く前に選んだ版とファイル名を確認し、[Windows 1.4.4](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4)または[Macの公式ダウンロード](https://tryklakk.com/download/klakk.dmg)で該当するファイルを取り直してください。旧版は配布記録を確認してください。チェックサムの一致は、開発者署名の代わりにはなりません。現在のWindowsインストーラーは未署名です。
+1行目にバイト数、2行目にSHA-256とファイル名が表示されます。ハッシュの英字は大文字・小文字を区別せず、全桁を照合します。バイト数またはSHA-256が一致しないときは、開く前に選んだ版とファイル名を確認し、[Windows 1.4.5](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.5)または[Macの公式ダウンロード](https://tryklakk.com/download/klakk.dmg)で該当するファイルを取り直してください。旧版は配布記録を確認してください。チェックサムの一致は、開発者署名の代わりにはなりません。現在のWindowsインストーラーは未署名です。
 
-[MicrosoftのGet-FileHash説明](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-5.1) · [Windows 1.4.4のSHA256SUMS.txt](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.4/SHA256SUMS.txt) · [現行Mac用DMGの照合方法](https://tryklakk.com/ja/verify-installer/)
+[MicrosoftのGet-FileHash説明](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-5.1) · [Windows 1.4.5のSHA256SUMS.txt](https://github.com/levindong2026/klakk-downloads/releases/download/v1.4.5/SHA256SUMS.txt) · [現行Mac用DMGの照合方法](https://tryklakk.com/ja/verify-installer/)
 
 [サポート](https://tryklakk.com/ja/support/) · [利用規約](https://tryklakk.com/ja/terms/) · [Windows版のプライバシー](https://tryklakk.com/ja/windows/privacy/)
 
 このリポジトリには公開ダウンロード案内を置いています。アプリのソースコードは含みません。GitHubが自動生成する「Source code」のZIP・tar.gzには配布案内、マニフェストと検証スクリプトが入ります。新しくインストールする場合は、[Mac用の公式DMG](https://tryklakk.com/download/klakk.dmg)か、上のWindows用 `.exe` を選んでください。旧版のMac用 `.dmg` と `.zip` は配布記録から入手できます。公開配布によってアプリがオープンソースになるわけではなく、製品の利用規約が適用されます。
 
-WinGet コミュニティリポジトリには、[2026年11月17日の更新](https://github.com/microsoft/winget-pkgs/pull/481998)で [Klakk 1.4.4](https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/Klakk/Klakk/1.4.4) が登録されました。[Chocolatey の 1.4.4 パッケージ](https://community.chocolatey.org/packages/klakk/1.4.4) は2026年11月19日に承認されました。Klakk 開発者の Scoop バケットでも 1.4.4 をインストールできます。公式インストーラーは上の直接ダウンロードから入手できます。
+WinGet コミュニティリポジトリには [Klakk 1.4.5](https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/Klakk/Klakk/1.4.5) が登録されています。[Chocolatey の 1.4.4 パッケージ](https://community.chocolatey.org/packages/klakk/1.4.4) は2026年11月19日に承認されました。Klakk 開発者の Scoop バケットでは 1.4.5 をインストールできます。公式インストーラーは上の直接ダウンロードから入手できます。
 
 ## 旧版 Klakk 1.4.1 の配布記録
 

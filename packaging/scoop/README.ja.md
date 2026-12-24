@@ -1,10 +1,10 @@
 # WindowsでKlakkをScoopからインストール
 
-これは**Klakk開発者が管理する独自のScoopバケット**です。Scoopのmain・Extras公式カタログへの収録を意味しません。対応するWindows 10・11のネイティブx64・ARM64環境に、公式アプリ**1.4.4**を導入できます。32ビットWindowsとScoopのグローバルインストールには非対応です。
+これは**Klakk開発者が管理する独自のScoopバケット**です。Scoopのmain・Extras公式カタログへの収録を意味しません。対応するWindows 10・11のネイティブx64・ARM64環境に、公式アプリ**1.4.5**を導入できます。32ビットWindowsとScoopのグローバルインストールには非対応です。
 
 インストーラーには.NET 10が含まれています。Windows 10または11では、インストール前に[お使いのエディションとバージョンが.NET 10のサポート対象か確認](https://learn.microsoft.com/ja-jp/dotnet/core/install/windows#supported-versions)してください。[WindowsのSモード](https://support.microsoft.com/ja-jp/windows/experience/platform-variants/switching-out-of-s-mode-in-windows)では、このインストーラーでKlakkをインストールできません。
 
-両方のアーキテクチャで同じ**116.9 MB**の[公式インストーラー](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4)を使います。セットアップがPCに合うネイティブ版を選びます。1.4.1のアーキテクチャ別パッケージは、元のリリースから引き続き入手できます。
+両方のアーキテクチャで同じ**117.1 MB**の[公式インストーラー](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.5)を使います。セットアップがPCに合うネイティブ版を選びます。1.4.1のアーキテクチャ別パッケージは、元のリリースから引き続き入手できます。
 
 このバケットは、**All buckets** を選んだ [Scoopの公開アプリ検索](https://scoop.sh/#/apps?q=Klakk&o=false)でも見つけられます。導入には、以下のコマンドで開発者のバケットを追加してください。
 
@@ -21,9 +21,9 @@ scoop install klakk/klakk
 
 Scoopは共通の公式インストーラーのハッシュを検証し、現在のWindowsアカウントでScoopのバージョンフォルダーへインストールします。マニフェストはWindowsのネイティブアーキテクチャに合わない指定を拒否します。Windowsのアンインストール登録を持つ方式で、ポータブル版ではありません。スタートメニューの **Klakk (Scoop)** から起動します。インストールだけではアプリは自動起動しません。
 
-## 1.4.4の購入と更新
+## 1.4.5の購入と更新
 
-[1.4.4](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.4)では、購入の続行に更新が必要な場合、更新用ダウンロードのボタンから公式Windowsページへ進めます。Klakk公式のScoopバケットから導入した場合は、下記の手順で更新してください。新規購入は引き続きtryklakk.com経由でCreemの決済画面を開き、購入後はKlakkに戻って有効化します。既存のPancake・Creemライセンスも引き続き利用できます。新規購入のWindows版ライセンスはWindows端末3台まで利用できます。
+[1.4.5](https://github.com/levindong2026/klakk-downloads/releases/tag/v1.4.5)では、購入の続行に更新が必要な場合、更新用ダウンロードのボタンから公式Windowsページへ進めます。Klakk公式のScoopバケットから導入した場合は、下記の手順で更新してください。新規購入は引き続きtryklakk.com経由でCreemの決済画面を開き、購入後はKlakkに戻って有効化します。既存のPancake・Creemライセンスも引き続き利用できます。新規購入のWindows版ライセンスはWindows端末3台まで利用できます。
 
 ## 最初の音を確認
 
